@@ -1,0 +1,97 @@
+<section class="alt">
+  <div class="wrap">
+    <h2>Was SPS-Git kann</h2>
+    <p class="sub">Ein SPS-Programm ist in TIA Portal eine Datenbank – Git sieht davon erst einmal nichts. SPS-Git holt das Programm als Dateien heraus, zeigt Änderungen so, wie man sie im Editor liest, und bringt jeden Stand wieder zurück ins Projekt.</p>
+    <div class="panes">
+      <div class="pane">
+        <h3>Änderungen lesbar</h3>
+        <p>Statt seitenlangem SimaticML-XML zeigt der Vergleich die Logik.</p>
+        <ul>
+          <li>KOP/FUP als Grafik, als lesbarer Text (<code>#Freigabe := …</code>) oder als XML</li>
+          <li>SCL, Datenbausteine und PLC-Datentypen zeilengenau</li>
+          <li>Verlauf je Baustein: wer hat wann was geändert</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Abgleich TIA ↔ Ordner</h3>
+        <p>Projekt und Repository Element für Element nebeneinander.</p>
+        <ul>
+          <li>Richtung je Element wählen: → TIA nach Ordner, ← Ordner nach TIA, × auslassen</li>
+          <li>Konflikte sehen, bevor etwas überschrieben wird</li>
+          <li>Mit TiaDirekt auch HMI (WinCC Unified) und Hardware</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Git und GitHub ohne Kommandozeile</h3>
+        <p>Committen, Push und Pull mit einem Klick – und zurück, wenn etwas schiefging.</p>
+        <ul>
+          <li>Einen alten Stand oder eine einzelne Datei nach TIA importieren</li>
+          <li>Commit rückgängig, Nachricht ändern, privates GitHub-Repository anlegen</li>
+          <li>Kommandozeile für Skripte und Nachtläufe</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>KI-Hilfen</h3>
+        <p>Wahlweise Claude, ein OpenAI-kompatibler Server (z. B. Ollama, LM Studio) oder eine eingebaute lokale KI.</p>
+        <ul>
+          <li>Commit-Nachricht vorschlagen</li>
+          <li>Einen Diff in Worten erklären</li>
+          <li>Änderungen vor dem Synchronisieren prüfen</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Einrichtung mit Assistent</h3>
+        <p>Beim ersten Start führt ein Assistent durch alles, was fehlt.</p>
+        <ul>
+          <li>Git, Repository-Ordner, Name und E-Mail für Commits</li>
+          <li>Zugang zu TIA (Openness-Gruppe wird geprüft), Projekt und PLC-Software</li>
+          <li>Erster Export, erster Commit, GitHub</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Angenehm im Alltag</h3>
+        <p>Gebaut für lange Tage an der Anlage.</p>
+        <ul>
+          <li>Deutsch und Englisch, 35 Farbschemata</li>
+          <li>Tastenkürzel, Rückgängig, Protokollkonsole mit Filter</li>
+          <li>Updates direkt aus dem Programm</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Bilder</h2>
+    <p class="sub">Aufnahmen mit einem Beispielprojekt.</p>
+    <div class="gallery">
+      <button class="wide" data-cap="Verlauf: Commits mit den geänderten Bausteinen und dem Unterschied im Datentyp"><img src="../img/spsgit-verlauf.webp" alt="SPS-Git Verlauf mit Diff" loading="lazy"></button>
+      <button data-cap="Änderungen am SPS-Programm lesbar als Logik statt XML"><img src="../img/spsgit-aenderungen.webp" alt="SPS-Git Änderungen" loading="lazy"></button>
+      <button data-cap="Einstellungen: TIA-Projekt, Weg zu TIA, GitHub und KI-Hilfen"><img src="../img/spsgit-einstellungen.webp" alt="SPS-Git Einstellungen" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>So arbeitest du damit</h2>
+    <p class="sub">Der tägliche Ablauf in drei Schritten.</p>
+    <ol class="steps">
+      <li><b>Aus TIA exportieren</b>Ein Klick holt das Programm (oder nur die geänderten Bausteine) in den Repository-Ordner.</li>
+      <li><b>Ansehen und committen</b>Die Änderungen erscheinen als Liste; jede zeigt die Logik vorher und nachher. Nachricht schreiben (oder vorschlagen lassen), committen, pushen.</li>
+      <li><b>Zurückholen, wenn nötig</b>Im Verlauf einen Stand wählen und eine Datei oder den ganzen Stand nach TIA importieren.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Voraussetzungen</h2>
+    <dl class="fakten">
+      <div><dt>Mit TIA</dt><dd>Windows mit TIA Portal V21 und Openness; Benutzer in der Gruppe „Siemens TIA Openness“ – SPS-Git prüft das beim Start.</dd></div>
+      <div><dt>Ohne TIA</dt><dd>Verlauf, Diff, Git und GitHub gehen auch ohne TIA und unter Linux.</dd></div>
+      <div><dt>Dazu</dt><dd>Git; für GitHub die GitHub-CLI. Installieren über den SPS-Agent, ohne Adminrechte.</dd></div>
+    </dl>
+  </div>
+</section>

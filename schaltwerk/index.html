@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchaltWerk – Schaltpläne zeichnen und prüfen, mit Draht zur SPS</title>
+<meta name="description" content="Schaltpläne zeichnen und prüfen – mit direktem Draht zur SPS: Variablentabelle nach TIA, Signale online sehen, Leitungen abhaken.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="../img/schaltwerk.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/seite.css">
+</head>
+<body>
+<!-- Erzeugt mit bauen.py aus vorlage.html und seiten/ – hier nicht von Hand ändern -->
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href=".././"><span class="pulse">⏚</span>Taktloss</a>
+    <nav class="links">
+      <a href="../#programme">Programme</a>
+      <a href="../#demo">Ausprobieren</a>
+      <a href="../#zusammenspiel">Zusammenspiel</a>
+      <a href="../#installieren">Installieren</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell oder dunkel umschalten">◐ System</button>
+  </div>
+</header>
+
+<main>
+<section class="phero">
+  <div class="wrap">
+    <a class="crumb" href="../#programme">← Alle Programme</a>
+    <div class="grid">
+      <div>
+        <div class="kopf"><img src="../img/schaltwerk.svg" alt=""><div><h1>SchaltWerk</h1><span class="tag peach">neu</span></div></div>
+        <p class="lead">Schaltpläne zeichnen und prüfen, mit Draht zur SPS: Hardware und Variablentabelle gehen nach TIA, bei der Inbetriebnahme siehst du die Signale im Plan und hakst ab, was geprüft ist.</p>
+        <div class="cta">
+          <a class="btn primary" href="../#installieren">Installieren</a>
+          <a class="btn ghost" href="../#programme">Alle Programme</a>
+        </div>
+        <div class="meta" style="margin-top:22px;display:flex;gap:8px;flex-wrap:wrap"><span class="chip">.NET 10</span><span class="chip">Avalonia</span><span class="chip">TIA Openness</span><span class="chip">PDF · DXF</span></div>
+      </div>
+      <div class="bildrahmen"><button type="button" data-cap="SchaltWerk mit Stromlaufplan und Prüfansicht"><img src="../img/schaltwerk.webp" alt="SchaltWerk mit Stromlaufplan und Prüfansicht"></button></div>
+    </div>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Was SchaltWerk kann</h2>
+    <p class="sub">Ein Elektro-CAD für Stromlaufpläne, das die SPS kennt: Der Plan geht als Hardware und Variablentabelle nach TIA, und bei der Inbetriebnahme siehst du die Signale direkt im Plan und hakst ab, was geprüft ist.</p>
+    <div class="panes">
+      <div class="pane">
+        <h3>Zeichnen</h3>
+        <p>Seiten mit Schriftfeld und Spaltenraster, Symbole nach IEC 60617.</p>
+        <ul>
+          <li>Leitungen mit automatischer Wegsuche, beim Verschieben neu geführt</li>
+          <li>Kennzeichnung <code>= + -</code>, Potentiale, Unterbrechungsstellen</li>
+          <li>Kontaktspiegel und Querverweise: Klick springt zum Ziel, <code>Alt+←</code> zurück</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Makros und Symbole</h3>
+        <p>Wiederkehrende Schaltungen einmal anlegen, dann einsetzen.</p>
+        <ul>
+          <li>Makros mit Platzhaltern und Varianten, eigener Symbol-Editor</li>
+          <li>Import aus DXF</li>
+          <li>Experimentell: Artikeldaten aus EDZ, Grafik aus EPLAN-Makros als Symbol</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Abgleich mit TIA</h3>
+        <p>Über eine kleine TIA-Bridge (Openness) liest und schreibt SchaltWerk direkt im TIA-Projekt.</p>
+        <ul>
+          <li>Hardware als AML, Variablentabelle als SimaticML-XML oder XLSX</li>
+          <li>Abgleich-Dialog zeigt Unterschiede und Konflikte vor dem Schreiben</li>
+          <li>Geprüft mit TIA V20 und V21</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Online im Plan</h3>
+        <p>Verbindung zur SPS per S7comm oder OPC UA – oder zum eingebauten Simulator.</p>
+        <ul>
+          <li>1-Signale grün im Plan, gestörte Verbindung deutlich sichtbar</li>
+          <li>Kanäle vorgeben (Override) über einen Test-Baustein, nur im Schreibmodus</li>
+          <li>Zeigt an, ob du mit einer Simulation oder einer echten CPU verbunden bist</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Prüfen und abhaken</h3>
+        <p>Festhalten, was an der Anlage geprüft ist: offen, geprüft oder Fehler.</p>
+        <ul>
+          <li>Leitungen und SPS-Kanäle abhaken, Fortschritt im Navigator</li>
+          <li>Geführter Prüfablauf (<code>F8</code>), auf Wunsch automatisch beim Signalwechsel 0→1→0</li>
+          <li>Prüfprotokoll als PDF oder XLSX</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Ausgabe und fremde Pläne</h3>
+        <p>Vom fertigen Plan zur Dokumentation – und Prüfen auch mit Plänen aus anderen Programmen.</p>
+        <ul>
+          <li>PDF mit klickbaren Querverweisen und Lesezeichen, DXF-Export</li>
+          <li>Stückliste, Klemmenplan, Leitungsliste, SPS-Übersicht</li>
+          <li>Fremden Plan als PDF (z. B. EPLAN) einlesen: SPS-Adressen werden zu prüfbaren Kanälen</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>So arbeitest du damit</h2>
+    <p class="sub">Vom Plan zur geprüften Anlage in drei Schritten.</p>
+    <ol class="steps">
+      <li><b>Plan zeichnen</b>Seiten anlegen, Symbole und Makros setzen, Leitungen ziehen. <code>F7</code> prüft den Plan auf offene Anschlüsse und doppelte Kennzeichen.</li>
+      <li><b>Nach TIA bringen</b>Über das Menü TIA Hardware und Variablentabelle schreiben oder vorhandene Daten lesen und im Abgleich-Dialog zusammenführen.</li>
+      <li><b>Online prüfen</b>Mit der SPS verbinden, Signale im Plan beobachten, Kanäle abhaken und am Ende das Prüfprotokoll ausgeben.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Voraussetzungen</h2>
+    <dl class="fakten">
+      <div><dt>Programm</dt><dd>Fertiges Paket für Windows (x64), installieren über den SPS-Agent. Updates prüft SchaltWerk selbst.</dd></div>
+      <div><dt>TIA-Abgleich</dt><dd>Windows mit TIA Portal V20 oder V21 und Openness; die TIA-Bridge braucht einmalig eine Openness-Freigabe.</dd></div>
+      <div><dt>Online</dt><dd>S7comm mit PUT/GET in der CPU oder OPC UA. Bisher mit PLCSIM geprüft, noch nicht an einer echten CPU – vor dem Einsatz an der Anlage selbst testen.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Passt dazu</h2>
+    <p class="sub">Jedes Werkzeug funktioniert für sich – zusammen decken sie den Weg vom SPS-Programm bis zur laufenden Anlage ab.</p>
+    <div class="verwandt"><a href="../konviasim/"><img src="../img/konviasim.svg" alt=""><div><b>KonviaSim</b><span>Anlage in 2D und 3D simulieren</span></div></a><a href="../spsgit/"><img src="../img/spsgit.svg" alt=""><div><b>SPS-Git</b><span>Versionen, Diff, Abgleich</span></div></a><a href="../sps-agent/"><img src="../img/sps-agent.svg" alt=""><div><b>SPS-Agent</b><span>KI-Assistent für TIA und Simulation</span></div></a><a href="../sps-leitfaden/"><img src="../img/sps-leitfaden.svg" alt=""><div><b>SPS-Leitfaden</b><span>Vorgehen, Vorlagen, Normen</span></div></a></div>
+  </div>
+</section>
+<section>
+  <div class="wrap blaettern">
+    <a href="../lagerverwaltung/"><span>← vorheriges Programm</span>Lagerverwaltung</a>
+    <a class="weiter" href="../rbg-steuerung/"><span>nächstes Programm →</span>RBG-Steuerung</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Taktloss · <a href="https://github.com/Taktloss" rel="noopener">github.com/Taktloss</a></span>
+      <span>Die Werkzeuge sind in Entwicklung; der Quellcode ist derzeit nicht öffentlich.</span>
+    </div>
+    <div>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Farben: Catppuccin (MIT-Lizenz). Diese Seite lädt keine externen Inhalte und setzt keine Cookies.</div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Bildbetrachter">
+  <button type="button" class="lb-nav lb-prev" aria-label="Vorheriges Bild (Pfeil links)" title="Vorheriges Bild (←)">‹</button>
+  <img alt=""><p></p>
+  <button type="button" class="lb-nav lb-next" aria-label="Nächstes Bild (Pfeil rechts)" title="Nächstes Bild (→)">›</button>
+  <button type="button" class="lb-close" aria-label="Schließen (Esc)" title="Schließen (Esc)">✕</button>
+</dialog>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<script src="../assets/seite.js"></script>
+
+</body>
+</html>

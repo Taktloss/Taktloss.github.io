@@ -1,0 +1,99 @@
+<section class="alt">
+  <div class="wrap">
+    <h2>Was der SPS-Agent kann</h2>
+    <p class="sub">Ein KI-Assistent im Browser für Förderanlagen mit TIA Portal (S7-1500/1500F, WinCC Unified). Er arbeitet <i>mit</i> dir: Lesen geht ohne Rückfrage, alles, was ändert, erscheint als Karte zum Erlauben oder Ablehnen. Du prüfst, übersetzt, lädst und nimmst in Betrieb.</p>
+    <div class="panes">
+      <div class="pane">
+        <h3>Chat im Browser</h3>
+        <p>Claude im Browser auf deinem Rechner – ohne Terminal, auf Basis des Claude Agent SDK.</p>
+        <ul>
+          <li>Sitzungen je Projekt: neu, letzte fortsetzen oder eine frühere öffnen</li>
+          <li>Dateien anhängen: Schaltplan-PDF, Fotos von der Anlage, Screenshots mit Strg+V</li>
+          <li>Knöpfe für Stand, Normcheck, Sim-Test, TIA verbinden und „Was wurde geändert?“</li>
+          <li>Neu laden oder Verbindung weg: der Auftrag läuft weiter, die Seite hängt sich wieder an</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Freigaben als Karten</h3>
+        <p>Die Karte zeigt die Absicht, bei Dateien den Unterschied und genau, was ausgeführt wird.</p>
+        <ul>
+          <li>Erlauben (Alt+J), Ablehnen (Alt+N) oder für diese Sitzung immer erlauben</li>
+          <li>Rote Karten für TIA-Schreibbefehle und löschende Befehle: kurz gesperrt, 3 s zum Rückgängigmachen</li>
+          <li>TIA-Schreibbefehle werden immer einzeln gefragt</li>
+          <li>📋 Sitzung: geänderte Dateien mit Diff, Zurücksetzen auf den alten Stand</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>TIA Portal</h3>
+        <p>Liest Bausteine, Variablen, HMI-Bilder und Meldungen über den TIA-Portal-MCP.</p>
+        <ul>
+          <li>Ein Schreibbefehl pro Schritt, vorher den aktuellen TIA-Stand holen und vergleichen</li>
+          <li>Gespeichert wird nur auf dein ausdrückliches „speichern“</li>
+          <li>Lädt nichts von selbst in die SPS</li>
+          <li>Unter Linux über die TIA-Brücke zu einem Windows-PC mit TIA Portal</li>
+        </ul>
+        <pre class="term"><span class="k">TIA lesen</span>  FB 12 "Bahn" · Schnittstelle
+<span class="r">TIA schreiben</span>  Import FC 30
+<span class="c">  ⚠ Freigabe nötig – Erlauben / Ablehnen</span></pre>
+      </div>
+      <div class="pane">
+        <h3>Simulation</h3>
+        <p>Steuert KonviaSim über dessen KI-Schnittstelle: Anlage laden, Zustand lesen, Prüfschritte fahren.</p>
+        <ul>
+          <li>Prüfschritte V-xx aus dem Validierungsplan des Projekts zum Anklicken</li>
+          <li>Not-Halt, Wiederanlauf, Unterbrechungen, F-Signale</li>
+          <li>Ergebnis als Markdown im Projekt</li>
+        </ul>
+        <pre class="term"><span class="k">/sim-test</span> V-01 V-05
+<span class="s">  ✓ Not-Halt hält alle Antriebe</span>
+<span class="s">  ✓ Wiederanlauf nur nach Quittieren</span></pre>
+      </div>
+      <div class="pane">
+        <h3>Skills für Anlagenprojekte</h3>
+        <p>Fertige Abläufe aus dem SPS-Leitfaden, im Chat als Befehl.</p>
+        <ul>
+          <li><code>/neue-anlage</code>: Ordner, git-Repos, CLAUDE.md, Generator und Unterlagen anlegen – mit Anlagentyp und Bausteinauswahl im Formular</li>
+          <li><code>/normcheck</code>: Not-Halt, Energietrennung, Wiederanlauf, Betriebsarten, Security, Übergabe</li>
+          <li><code>/sim-test</code>: Prüfschritte in der Simulation fahren und auswerten</li>
+          <li><code>/unterlagen</code>: Validierungsplan, Bedienanleitung u. a. als Excel, Word oder PDF</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Programme und Updates</h3>
+        <p>Installiert die Werkzeuge als fertige Pakete aus den GitHub-Releases – ohne Entwicklungsumgebung, mit Startmenü-Eintrag.</p>
+        <ul>
+          <li>KonviaSim, PLCSIM-Brücke, SPS-Git, Lagerverwaltung, SchaltWerk</li>
+          <li>Installieren, aktualisieren, starten, entfernen unter ☰ Werkzeuge</li>
+          <li>Hält sich selbst aktuell: „Was ist neu?“ und „Aktualisieren und neu starten“ in einem Schritt</li>
+        </ul>
+        <pre class="term"><span class="k">☰ Werkzeuge</span>
+  KonviaSim       <span class="s">aktuell</span>
+  Lagerverwaltung <span class="k">Update verfügbar</span>
+  SchaltWerk      Installieren</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>So arbeitest du damit</h2>
+    <p class="sub">Vom ersten Start bis zur ersten Änderung im TIA-Projekt.</p>
+    <ol class="steps">
+      <li><b>Einrichten mit dem Willkommens-Assistenten</b>Beim ersten Start führt er durch Claude-Anmeldung, Skills, Verknüpfung, TIA Portal mit Openness-Gruppe, TIA-Werkzeug, GitHub, Programme und erstes Projekt. Jeder Schritt zeigt, was fehlt; am System ändert sich nur etwas nach deinem Klick.</li>
+      <li><b>Projekt wählen oder anlegen</b>Die Einrichtungsprüfung zeigt, was für das Projekt bereit ist. Dann eine Sitzung starten oder fortsetzen – ein neues Projekt legt <code>/neue-anlage</code> an.</li>
+      <li><b>Fragen, prüfen, freigeben</b>Frag nach Bausteinen, lass Logik erzeugen oder Prüfschritte fahren. Was ändert, erlaubst du Karte für Karte; unter 📋 Sitzung siehst du am Ende, was geändert wurde.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Voraussetzungen</h2>
+    <dl class="fakten">
+      <div><dt>Windows</dt><dd>Python (das Startskript richtet die Umgebung ein und bietet die Installation nach Rückfrage an). Für TIA: TIA Portal V21 mit Openness, Benutzer in der Gruppe „Siemens TIA Openness“, dazu das TIA-Werkzeug.</dd></div>
+      <div><dt>Linux</dt><dd>python3 mit venv und git. Chat, Normcheck, FUP-Generator, Projekte und Werkzeuge gehen hier auch; TIA Portal über die TIA-Brücke zu einem Windows-PC.</dd></div>
+      <div><dt>Claude-Zugang</dt><dd>Dieselbe Anmeldung wie Claude Code, ein Claude-Abo, die Anthropic Console (API), Firmen-SSO oder Claude über Amazon Bedrock, Google Vertex AI bzw. Microsoft Foundry.</dd></div>
+    </dl>
+  </div>
+</section>
