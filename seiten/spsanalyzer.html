@@ -1,0 +1,84 @@
+<section class="alt">
+  <div class="wrap">
+    <h2>Was SPSAnalyzer kann</h2>
+    <p class="sub">Ein fremdes SPS-Programm verstehen, ohne jeden Baustein in TIA aufzuklappen: SPSAnalyzer liest den Export eines S7-1500/S7-1200-Programms ein und zeigt Aufbau, Zusammenhänge und Schwachstellen. Heute als Kommandozeile – Bericht und Oberfläche folgen.</p>
+    <div class="panes">
+      <div class="pane">
+        <h3>Einlesen</h3>
+        <p>SimaticML (<code>.xml</code>) und SIMATIC SD (<code>.s7dcl</code> + <code>.s7res</code>), auch gemischt.</p>
+        <ul>
+          <li>KOP, FUP, SCL, AWL und GRAPH, Datentypen, Variablentabellen</li>
+          <li>Exporte aus SPS-Git, dem TIA-MCP oder dem VCI-Export von TIA</li>
+          <li>Noch nicht: Quelltexte wie <code>.awl</code>, <code>.scl</code>, <code>.db</code></li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Bausteine lesbar</h3>
+        <p><code>zeige</code> gibt einen Baustein als kurzen Text aus.</p>
+        <pre class="term"><span class="c">$ spsanalyzer zeige export/ Foerderband</span>
+<span class="k">NW1</span>: Motor ansteuern
+  #Motor := (#Auto AND #Start OR #Hand)
+            AND NOT #Stoerung AND NOT #Stoerspeicher;</pre>
+      </div>
+      <div class="pane">
+        <h3>Aufrufe und Querverweise</h3>
+        <p>Wer ruft wen, und wer liest oder schreibt ein Signal wo.</p>
+        <ul>
+          <li>Aufrufbaum je OB</li>
+          <li>Querverweis auf Symbol, DB-Element, <code>#Variable</code> oder Adresse wie <code>%I0.5</code></li>
+          <li>Meldet, wenn Bausteine im Export fehlen und der Baum unvollständig ist</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Prüfregeln</h3>
+        <p><code>analyse</code> findet typische Mängel, jeder Befund mit Fundstelle und Schwere.</p>
+        <ul>
+          <li>Mehrfachzuweisungen, Unbenutztes, Absolutadressen, Magic Numbers</li>
+          <li>Fehlende Kommentare, doppelter und sehr ähnlicher Code, Lücken in Schrittketten</li>
+          <li>Regeln einzeln abschaltbar, Befunde gezielt unterdrückbar</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Aufbau erkennen</h3>
+        <p>Beschreibt, wie das Programm gebaut ist – heuristisch, keine Sicherheitsbewertung.</p>
+        <ul>
+          <li>Schrittketten (GRAPH und selbst gebaut), Betriebsarten</li>
+          <li>NOT-HALT-Kandidaten, F-Bausteine (nur gekennzeichnet)</li>
+          <li>Je Ausgang die Signale in seiner Ansteuerung, Störspeicher, Hotspots</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Geplant</h3>
+        <p>Was noch nicht umgesetzt ist:</p>
+        <ul>
+          <li>HTML-Bericht, offline im Browser bedienbar (nächster Schritt)</li>
+          <li>Erklärung in einfacher Sprache per KI, wahlweise lokal; standardmäßig aus</li>
+          <li>Anzeige in SPS-Git und KonviaSim; Merkerketten als Schrittkette</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>So arbeitest du damit</h2>
+    <p class="sub">Vom TIA-Projekt zu den Befunden in drei Schritten.</p>
+    <ol class="steps">
+      <li><b>Exportieren</b>Das Projekt in TIA öffnen und mit <code>tia-export</code> als SimaticML und SD in einen Ordner holen – oder einen vorhandenen Export nehmen.</li>
+      <li><b>Durchsehen</b>Mit <code>liste</code>, <code>aufrufe</code> und <code>querverweis</code> den Aufbau erkunden, einzelne Bausteine mit <code>zeige</code> lesen.</li>
+      <li><b>Analysieren</b><code>analyse</code> zeigt Befunde und Erkennungen und schreibt auf Wunsch <code>analyse.json</code> – gleiche Eingabe, gleiches Ergebnis.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Voraussetzungen</h2>
+    <dl class="fakten">
+      <div><dt>Analyse</dt><dd>.NET SDK 8 oder neuer; läuft ohne TIA, auch unter Linux.</dd></div>
+      <div><dt>Export</dt><dd><code>tia-export</code> braucht Windows mit TIA Portal V17–V21 und Openness, Benutzer in der Gruppe „Siemens TIA Openness“.</dd></div>
+      <div><dt>Stand</dt><dd>In Arbeit: Kommandozeile mit Einlesen, Querverweisen, Regeln und Erkennungen fertig; Bericht und KI-Erklärung folgen.</dd></div>
+    </dl>
+  </div>
+</section>

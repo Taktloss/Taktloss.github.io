@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIA-Portal-MCP – KI-Assistenten lesen und ändern TIA-Projekte</title>
+<meta name="description" content="MCP-Server, über den KI-Assistenten wie der SPS-Agent ein TIA-Projekt lesen und auf Wunsch ändern – erweitert um WinCC-Unified-HMI.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="../img/tia-mcp.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/seite.css">
+</head>
+<body>
+<!-- Erzeugt mit bauen.py aus vorlage.html und seiten/ – hier nicht von Hand ändern -->
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href=".././"><span class="pulse">⏚</span>Taktloss</a>
+    <nav class="links">
+      <a href="../#programme">Programme</a>
+      <a href="../#demo">Ausprobieren</a>
+      <a href="../#zusammenspiel">Zusammenspiel</a>
+      <a href="../#installieren">Installieren</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell oder dunkel umschalten">◐ System</button>
+  </div>
+</header>
+
+<main>
+<section class="phero">
+  <div class="wrap">
+    <a class="crumb" href="../#programme">← Alle Programme</a>
+    <div class="grid">
+      <div>
+        <div class="kopf"><img src="../img/tia-mcp.svg" alt=""><div><h1>TIA-Portal-MCP</h1><span class="tag">Erweiterung</span></div></div>
+        <p class="lead">MCP-Server für TIA Portal: KI-Assistenten lesen PLC-Programm, Hardware und WinCC-Unified-HMI. Schreiben geht nur mit ausdrücklichem Schalter und Bestätigung im Dialog.</p>
+        <div class="cta">
+          <a class="btn primary" href="../#installieren">Installieren</a>
+          <a class="btn ghost" href="../#programme">Alle Programme</a>
+        </div>
+        <div class="meta" style="margin-top:22px;display:flex;gap:8px;flex-wrap:wrap"><span class="chip">.NET</span><span class="chip">MCP</span><span class="chip">TIA Openness</span></div>
+      </div>
+      <div class="bildrahmen"><pre class="term"><span class="c">// KI-Assistent ↔ TIA Portal</span>
+<span class="k">GetBlockInfo</span>  PLC_1 / FB 12 "Bahn"
+<span class="k">GetTagTableInfo</span>  Eingänge
+<span class="k">ExportBlocks</span>  → SimaticML
+<span class="c">// schreiben nur mit Freigabe</span></pre></div>
+    </div>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Was der TIA-Portal-MCP kann</h2>
+    <p class="sub">Ein MCP-Server, der über TIA Openness an ein laufendes TIA Portal andockt. KI-Assistenten wie der SPS-Agent oder Claude Code lesen damit ein Projekt – und ändern es nur, wenn du das ausdrücklich einschaltest.</p>
+    <div class="panes">
+      <div class="pane">
+        <h3>PLC-Software lesen</h3>
+        <p>Das ganze Programm, ohne Rückfrage und ohne etwas zu ändern.</p>
+        <ul>
+          <li>Bausteine, PLC-Datentypen, Variablen und Konstanten, Beobachtungs- und Forcetabellen</li>
+          <li>Querverweise, Verwendungsstellen, Suche im Code, Schnittstelle eines Bausteins</li>
+          <li>Netzwerke mit Titel und Kurzfassung, Unbenutztes finden</li>
+          <li>Export als SimaticML oder SIMATIC SD (lesbar und für git geeignet)</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>WinCC Unified HMI</h3>
+        <p>Die Erweiterung dieser Fassung: HMI lesen und bearbeiten.</p>
+        <ul>
+          <li>Bilder, Bildobjekte mit Dynamisierungen und Skripten, HMI-Variablen, Meldungen, Verbindungen</li>
+          <li>Jedes HMI-Objekt über einen Objektpfad</li>
+          <li>HMI-Querverweise, unbenutzte HMI-Variablen, Meldungen als CSV</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Hardware, online, Bibliotheken</h3>
+        <p>Mehr als nur Programmcode.</p>
+        <ul>
+          <li>Geräte, Baugruppen, E/A-Liste, nächste freie Adresse, Hardwarekatalog</li>
+          <li>Online-Vergleich und Live-Werte über den Webserver der CPU – nur lesend</li>
+          <li>Projekt- und globale Bibliotheken, Technologieobjekte</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Schreiben nur mit Schalter</h3>
+        <p>Ohne <code>--allow-write</code> sind die schreibenden Werkzeuge gar nicht angemeldet. Was der Assistent nicht sieht, kann er nicht aufrufen.</p>
+        <ul>
+          <li>Bausteine, Typen, DBs und Variablen anlegen, ändern, umbenennen</li>
+          <li>Netzwerke einfügen, ersetzen, verschieben</li>
+          <li>HMI-Objekte, Meldungstexte und Skripte setzen</li>
+          <li>Laden in CPU oder PLCSIM Advanced; Laden ins Unified-Panel ist eingebaut, aber noch nicht am echten Panel erprobt</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Bestätigung vor jedem Eingriff</h3>
+        <p>Löschen, Überschreiben, Hardware- und Strukturänderungen fragen vorher in einem Dialog.</p>
+        <ul>
+          <li>Der Dialog nennt genau, was passiert – Pfade, Anzahl der Variablen, betroffene Objekte</li>
+          <li>Erst das Häkchen „Yes, delete“ bzw. „Yes, change“ führt aus</li>
+          <li>Änderungen bleiben im Speicher; gespeichert wird nur mit <code>SaveProject</code> – der SPS-Agent tut das nur auf dein „speichern“</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Wie git: pull und push</h3>
+        <p>Kurze Befehle für den Chat, benannt wie die git-Befehle.</p>
+        <ul>
+          <li><code>tia pull</code> holt das Programm in den Exportordner</li>
+          <li><code>tia push preview</code> zeigt, was ein Import ändern würde</li>
+          <li><code>tia push</code> bringt nur die geänderten Dateien zurück nach TIA – mit Bestätigung</li>
+        </ul>
+        <pre class="term"><span class="c">// KI-Assistent ↔ TIA Portal</span>
+<span class="k">GetBlockInfo</span>  PLC_1 / FB 12 "Bahn"
+<span class="k">tia pull blocks</span> ".+HMI"
+<span class="r">tia push</span>  <span class="c">⚠ Yes, import?</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Herkunft</h2>
+    <p class="sub">Eigene Fassung von <a href="https://github.com/heilingbrunner/tiaportal-mcp">heilingbrunner/tiaportal-mcp</a> (MIT-Lizenz). Dank an das Original für die Grundlage: Verbindung zu TIA Portal, Lesen und Export der PLC-Software. Hier dazugekommen sind die WinCC-Unified-Werkzeuge, weitere Schreib-, Hardware-, Online- und Bibliothekswerkzeuge, die Bestätigungsdialoge und die git-artigen Befehle.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>So arbeitest du damit</h2>
+    <p class="sub">Einmal eintragen, dann im Chat benutzen.</p>
+    <ol class="steps">
+      <li><b>Server eintragen</b>Im MCP-Client (Claude Code, VS Code mit GitHub Copilot, Gemini CLI) den Server eintragen – zum Lesen ohne Schalter, zum Ändern ein zweiter Eintrag mit <code>--allow-write</code>. Projekt, PLC und Exportordner lassen sich fest vorgeben. Der SPS-Agent richtet das im Assistenten ein.</li>
+      <li><b>Verbinden und lesen</b><code>tia connect</code> öffnet das Projekt im laufenden TIA Portal. Dann fragst du in normaler Sprache: Was macht FB 12? Wo wird diese Variable benutzt?</li>
+      <li><b>Ändern mit Bestätigung</b>Schreibbefehle zeigen ihren Dialog. Danach in TIA prüfen, übersetzen und erst dann speichern.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Voraussetzungen</h2>
+    <dl class="fakten">
+      <div><dt>TIA Portal</dt><dd>Windows mit TIA Portal V21 (mit dieser Fassung getestet), Benutzer in der Gruppe „Siemens TIA Openness“. <code>--doctor</code> prüft das, ohne etwas zu ändern.</dd></div>
+      <div><dt>Laufzeit</dt><dd>.NET Framework 4.8; zum Bauen das .NET SDK. git für <code>tia push</code>.</dd></div>
+      <div><dt>Client</dt><dd>Ein MCP-Client über stdio. Für die Bestätigungsdialoge muss er MCP-Rückfragen (Elicitation) anzeigen – sonst lehnt der Server Befehle mit Dialog ab.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Passt dazu</h2>
+    <p class="sub">Jedes Werkzeug funktioniert für sich – zusammen decken sie den Weg vom SPS-Programm bis zur laufenden Anlage ab.</p>
+    <div class="verwandt"><a href="../sps-agent/"><img src="../img/sps-agent.svg" alt=""><div><b>SPS-Agent</b><span>KI-Assistent für TIA und Simulation</span></div></a><a href="../spsgit/"><img src="../img/spsgit.svg" alt=""><div><b>SPS-Git</b><span>Versionen, Diff, Abgleich</span></div></a><a href="../sps-leitfaden/"><img src="../img/sps-leitfaden.svg" alt=""><div><b>SPS-Leitfaden</b><span>Vorgehen, Vorlagen, Normen</span></div></a><a href="../spsanalyzer/"><img src="../img/spsanalyzer.svg" alt=""><div><b>SPSAnalyzer</b><span>SPS-Programme verstehen</span></div></a></div>
+  </div>
+</section>
+<section>
+  <div class="wrap blaettern">
+    <a href="../sps-leitfaden/"><span>← vorheriges Programm</span>SPS-Leitfaden</a>
+    <a class="weiter" href="../spsanalyzer/"><span>nächstes Programm →</span>SPSAnalyzer</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Taktloss · <a href="https://github.com/Taktloss" rel="noopener">github.com/Taktloss</a></span>
+      <span>Die Werkzeuge sind in Entwicklung; der Quellcode ist derzeit nicht öffentlich.</span>
+    </div>
+    <div>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Farben: Catppuccin (MIT-Lizenz). Diese Seite lädt keine externen Inhalte und setzt keine Cookies.</div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Bildbetrachter">
+  <button type="button" class="lb-nav lb-prev" aria-label="Vorheriges Bild (Pfeil links)" title="Vorheriges Bild (←)">‹</button>
+  <img alt=""><p></p>
+  <button type="button" class="lb-nav lb-next" aria-label="Nächstes Bild (Pfeil rechts)" title="Nächstes Bild (→)">›</button>
+  <button type="button" class="lb-close" aria-label="Schließen (Esc)" title="Schließen (Esc)">✕</button>
+</dialog>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<script src="../assets/seite.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<section class="alt">
+  <div class="wrap">
+    <h2>Was SchaltWerk kann</h2>
+    <p class="sub">Ein Elektro-CAD für Stromlaufpläne, das die SPS kennt: Der Plan geht als Hardware und Variablentabelle nach TIA, und bei der Inbetriebnahme siehst du die Signale direkt im Plan und hakst ab, was geprüft ist.</p>
+    <div class="panes">
+      <div class="pane">
+        <h3>Zeichnen</h3>
+        <p>Seiten mit Schriftfeld und Spaltenraster, Symbole nach IEC 60617.</p>
+        <ul>
+          <li>Leitungen mit automatischer Wegsuche, beim Verschieben neu geführt</li>
+          <li>Kennzeichnung <code>= + -</code>, Potentiale, Unterbrechungsstellen</li>
+          <li>Kontaktspiegel und Querverweise: Klick springt zum Ziel, <code>Alt+←</code> zurück</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Makros und Symbole</h3>
+        <p>Wiederkehrende Schaltungen einmal anlegen, dann einsetzen.</p>
+        <ul>
+          <li>Makros mit Platzhaltern und Varianten, eigener Symbol-Editor</li>
+          <li>Import aus DXF</li>
+          <li>Experimentell: Artikeldaten aus EDZ, Grafik aus EPLAN-Makros als Symbol</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Abgleich mit TIA</h3>
+        <p>Über eine kleine TIA-Bridge (Openness) liest und schreibt SchaltWerk direkt im TIA-Projekt.</p>
+        <ul>
+          <li>Hardware als AML, Variablentabelle als SimaticML-XML oder XLSX</li>
+          <li>Abgleich-Dialog zeigt Unterschiede und Konflikte vor dem Schreiben</li>
+          <li>Geprüft mit TIA V20 und V21</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Online im Plan</h3>
+        <p>Verbindung zur SPS per S7comm oder OPC UA – oder zum eingebauten Simulator.</p>
+        <ul>
+          <li>1-Signale grün im Plan, gestörte Verbindung deutlich sichtbar</li>
+          <li>Kanäle vorgeben (Override) über einen Test-Baustein, nur im Schreibmodus</li>
+          <li>Zeigt an, ob du mit einer Simulation oder einer echten CPU verbunden bist</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Prüfen und abhaken</h3>
+        <p>Festhalten, was an der Anlage geprüft ist: offen, geprüft oder Fehler.</p>
+        <ul>
+          <li>Leitungen und SPS-Kanäle abhaken, Fortschritt im Navigator</li>
+          <li>Geführter Prüfablauf (<code>F8</code>), auf Wunsch automatisch beim Signalwechsel 0→1→0</li>
+          <li>Prüfprotokoll als PDF oder XLSX</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Ausgabe und fremde Pläne</h3>
+        <p>Vom fertigen Plan zur Dokumentation – und Prüfen auch mit Plänen aus anderen Programmen.</p>
+        <ul>
+          <li>PDF mit klickbaren Querverweisen und Lesezeichen, DXF-Export</li>
+          <li>Stückliste, Klemmenplan, Leitungsliste, SPS-Übersicht</li>
+          <li>Fremden Plan als PDF (z. B. EPLAN) einlesen: SPS-Adressen werden zu prüfbaren Kanälen</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>So arbeitest du damit</h2>
+    <p class="sub">Vom Plan zur geprüften Anlage in drei Schritten.</p>
+    <ol class="steps">
+      <li><b>Plan zeichnen</b>Seiten anlegen, Symbole und Makros setzen, Leitungen ziehen. <code>F7</code> prüft den Plan auf offene Anschlüsse und doppelte Kennzeichen.</li>
+      <li><b>Nach TIA bringen</b>Über das Menü TIA Hardware und Variablentabelle schreiben oder vorhandene Daten lesen und im Abgleich-Dialog zusammenführen.</li>
+      <li><b>Online prüfen</b>Mit der SPS verbinden, Signale im Plan beobachten, Kanäle abhaken und am Ende das Prüfprotokoll ausgeben.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Voraussetzungen</h2>
+    <dl class="fakten">
+      <div><dt>Programm</dt><dd>Fertiges Paket für Windows (x64), installieren über den SPS-Agent. Updates prüft SchaltWerk selbst.</dd></div>
+      <div><dt>TIA-Abgleich</dt><dd>Windows mit TIA Portal V20 oder V21 und Openness; die TIA-Bridge braucht einmalig eine Openness-Freigabe.</dd></div>
+      <div><dt>Online</dt><dd>S7comm mit PUT/GET in der CPU oder OPC UA. Bisher mit PLCSIM geprüft, noch nicht an einer echten CPU – vor dem Einsatz an der Anlage selbst testen.</dd></div>
+    </dl>
+  </div>
+</section>

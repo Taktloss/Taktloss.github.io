@@ -1,0 +1,118 @@
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i> in aktiver Entwicklung</span>
+      <h1>Werkzeuge für <span class="grad">SPS und Fördertechnik</span></h1>
+      <p class="lead">Simulieren, versionieren, analysieren, einlagern, Schaltpläne zeichnen: Programme für alle, die Förderanlagen programmieren, testen und in Betrieb nehmen. Im Mittelpunkt steht der <b>SPS-Agent</b> – ein KI-Assistent, der TIA Portal liest und (mit deiner Freigabe) schreibt, die Simulation steuert und alle Werkzeuge installiert.</p>
+      <div class="cta">
+        <a class="btn primary" href="sps-agent/">SPS-Agent ansehen</a>
+        <a class="btn ghost" href="konviasim/">KonviaSim</a>
+        <a class="btn ghost" href="#programme">Alle Programme</a>
+      </div>
+      <div class="stats">
+        <div><b data-count="10">10</b>Programme</div>
+        <div><b>2D + 3D</b>Anlagensimulation</div>
+        <div><b>1 Klick</b>Installieren</div>
+        <div><b>Windows · Linux</b>wo es geht</div>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <img src="img/3d-uebersicht.webp" alt="3D-Ansicht einer simulierten Förderanlage mit Rollenbahnen, Schaltschrank und Abnahmebahnen" width="629" height="595">
+      <img class="float" src="img/3d-rbg-paletten.webp" alt="Hochregal mit Regalbediengerät und Paletten in der Simulation" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="programme">
+  <div class="wrap">
+    <h2>Programme</h2>
+    <p class="sub">Jedes Programm funktioniert für sich – zusammen decken sie den Weg vom SPS-Programm bis zur laufenden Anlage ab. Ein Klick auf eine Karte zeigt alles Weitere.</p>
+    <div class="filter" role="group" aria-label="Programme filtern">
+      <button type="button" class="on" data-filter="alle" aria-pressed="true">Alle</button>
+      <button type="button" data-filter="nutzbar" aria-pressed="false">Nutzbar</button>
+      <button type="button" data-filter="neu" aria-pressed="false">Neu</button>
+      <button type="button" data-filter="arbeit" aria-pressed="false">In Arbeit</button>
+      <button type="button" data-filter="erweiterung spezifikation" aria-pressed="false">Erweiterung &amp; Spezifikation</button>
+      <span class="filter-n" aria-live="polite"></span>
+    </div>
+    <div class="cards">
+
+{{programme}}
+
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <h2>Ausprobieren: Lager und SPS im Gespräch</h2>
+    <p class="sub">Eine kleine Nachbildung zum Anklicken: Die Lagerverwaltung schickt einen Auftrag als 20-Byte-Telegramm, das Regalbediengerät fährt und meldet Status, Position und Fehlercodes zurück – genau wie die echte Schnittstelle.</p>
+    <div class="demo">
+      <div class="demo-main">
+        <div class="demo-bar">
+          <div class="seg" role="radiogroup" aria-label="Auftragsart">
+            <button type="button" role="radio" aria-checked="true" data-art="1" class="on">Einlagern</button>
+            <button type="button" role="radio" aria-checked="false" data-art="2">Auslagern</button>
+            <button type="button" role="radio" aria-checked="false" data-art="3">Umlagern</button>
+          </div>
+          <span class="demo-hint" id="demoHint">Leeres Fach als Ziel anklicken</span>
+        </div>
+        <div class="rack" id="rack" aria-label="Regal: 10 Spalten, 5 Ebenen, links die Vorzone mit Ein- und Auslagerplatz">
+          <div class="rbg" id="rbg" aria-hidden="true"><div class="mast"></div><div class="wagen" id="wagen"><div class="gabel"></div><div class="le"></div></div></div>
+        </div>
+        <div class="demo-legend"><span><i class="lg-voll"></i>belegt</span><span><i class="lg-leer"></i>frei</span><span><i class="lg-q"></i>Quelle</span><span><i class="lg-z"></i>Ziel</span><span class="demo-pos" id="demoPos">RBG: Spalte 0 · Ebene 1</span></div>
+        <div class="demo-actions">
+          <button type="button" class="btn primary" id="demoSend" disabled title="Auftrag senden (Enter)">Auftrag senden <kbd>Enter</kbd></button>
+          <button type="button" class="btn ghost" id="demoAbort" disabled title="Laufenden Auftrag abbrechen (Esc)">Abbrechen <kbd>Esc</kbd></button>
+          <button type="button" class="btn ghost" id="demoQuit" hidden title="Störung quittieren">Quittieren</button>
+          <button type="button" class="btn ghost" id="demoReset" title="Lager und Protokoll zurücksetzen">Neu beginnen</button>
+        </div>
+      </div>
+      <div class="demo-side">
+        <div class="statusbox" id="statusBox" aria-live="polite">
+          <div><span>Status</span><b id="stStatus">0 bereit</b></div>
+          <div><span>Quittung</span><b id="stQuit">–</b></div>
+          <div><span>Fehlercode</span><b id="stFehler">0</b></div>
+          <div><span>Störung</span><b id="stStoer">–</b></div>
+        </div>
+        <div class="bytes" aria-label="Letztes Telegramm als Bytes"><span id="bytesDir">Noch kein Telegramm</span><code id="bytesHex">·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ·· ··</code></div>
+        <ol class="tlog" id="tlog" aria-label="Telegramm-Verlauf"></ol>
+      </div>
+    </div>
+    <p class="note">Zum Ausprobieren: ein volles Fach als Einlagerziel (Fehler 1 „Fach belegt“), ein leeres als Auslagerquelle (Fehler 2 „Fach leer“) oder <i>Abbrechen</i>, während die Gabel beladen ist (9/6 mit Störung „Auftrag mit Ladeeinheit abgebrochen“). Vereinfacht: eine Regalseite, keine echten Zeiten.</p>
+  </div>
+</section>
+
+<section class="alt" id="zusammenspiel">
+  <div class="wrap">
+    <h2>Zusammenspiel</h2>
+    <p class="sub">Programmieren in TIA, versionieren mit SPS-Git, testen am digitalen Zwilling, Schaltplan dazu – und der SPS-Agent hält alles zusammen.</p>
+    <div class="flow" role="img" aria-label="TIA Portal und SPS-Programm, verbunden mit PLCSIM, KonviaSim und Lagerverwaltung">
+      <div class="node"><b>TIA Portal</b><span>SPS-Programm</span></div>
+      <div class="arrow"><b>⇄</b><span class="wire"></span>PLCSIM</div>
+      <a class="node main node-link" href="konviasim/"><b>KonviaSim</b><span>Anlage in 2D/3D</span></a>
+      <div class="arrow"><b>⇄</b><span class="wire"></span>OPC UA · TCP</div>
+      <a class="node node-link" href="lagerverwaltung/"><b>Lagerverwaltung</b><span>Aufträge, Bestand</span></a>
+    </div>
+    <div class="flow-under">
+      <a class="node main node-link" href="sps-agent/"><b>SPS-Agent</b><span>steuert TIA und Simulation, installiert alles</span></a>
+      <a class="node node-link" href="spsgit/"><b>SPS-Git</b><span>Versionen, Diff, Abgleich</span></a>
+      <a class="node node-link" href="schaltwerk/"><b>SchaltWerk</b><span>Schaltplan, Inbetriebnahme</span></a>
+      <a class="node node-link" href="spsanalyzer/"><b>SPSAnalyzer</b><span>Verstehen, prüfen</span></a>
+      <a class="node node-link" href="tia-mcp/"><b>TIA-Portal-MCP</b><span>KI liest und schreibt mit</span></a>
+      <a class="node node-link" href="sps-leitfaden/"><b>SPS-Leitfaden</b><span>Vorgehen, Tests, Normen</span></a>
+    </div>
+  </div>
+</section>
+<section id="installieren">
+  <div class="wrap">
+    <h2>Installieren und Updates</h2>
+    <p class="sub">Alle Programme gibt es als fertige Pakete – eigenständig, ohne installiertes .NET, ohne Adminrechte.</p>
+    <ol class="steps">
+      <li><b>SPS-Agent einrichten</b>Python installieren, SPS-Agent starten – er öffnet sich im Browser.</li>
+      <li><b>Programme installieren</b>☰ Werkzeuge → Programm wählen → <i>Installieren</i>. Es landet im Benutzerordner mit Eintrag im Startmenü.</li>
+      <li><b>Updates kommen von selbst</b>Jedes Programm schaut höchstens einmal am Tag nach einer neuen Version und zeigt dann einen Knopf „⬆ Update“. Einstellungen und Daten bleiben.</li>
+    </ol>
+    <p class="note">Zurzeit nur für Kolleginnen und Kollegen mit Zugang; eine öffentliche Ausgabe ist geplant.</p>
+  </div>
+</section>

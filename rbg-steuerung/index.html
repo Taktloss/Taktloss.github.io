@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RBG-Steuerung – SPS-Programm für ein Regalbediengerät in FUP</title>
+<meta name="description" content="Die SPS-Seite zur Lagerverwaltung: Steuerung eines Regalbediengeräts für S7-1500F, komplett in FUP – erzeugt aus einem Python-Generator.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="../img/rbg-steuerung.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/seite.css">
+</head>
+<body>
+<!-- Erzeugt mit bauen.py aus vorlage.html und seiten/ – hier nicht von Hand ändern -->
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href=".././"><span class="pulse">⏚</span>Taktloss</a>
+    <nav class="links">
+      <a href="../#programme">Programme</a>
+      <a href="../#demo">Ausprobieren</a>
+      <a href="../#zusammenspiel">Zusammenspiel</a>
+      <a href="../#installieren">Installieren</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell oder dunkel umschalten">◐ System</button>
+  </div>
+</header>
+
+<main>
+<section class="phero">
+  <div class="wrap">
+    <a class="crumb" href="../#programme">← Alle Programme</a>
+    <div class="grid">
+      <div>
+        <div class="kopf"><img src="../img/rbg-steuerung.svg" alt=""><div><h1>RBG-Steuerung</h1><span class="tag green">nutzbar</span></div></div>
+        <p class="lead">SPS-Programm für ein Regalbediengerät auf S7-1500F, komplett in FUP und aus einem Python-Generator erzeugt – Gegenstück zur Lagerverwaltung, getestet gegen KonviaSim.</p>
+        <div class="cta">
+          <a class="btn primary" href="../#installieren">Installieren</a>
+          <a class="btn ghost" href="../#programme">Alle Programme</a>
+        </div>
+        <div class="meta" style="margin-top:22px;display:flex;gap:8px;flex-wrap:wrap"><span class="chip">S7-1500F</span><span class="chip">FUP</span><span class="chip">Python</span><span class="chip">TCP</span></div>
+      </div>
+      <div class="bildrahmen"><pre class="term"><span class="c">// FUP-Generator → TIA Portal</span>
+<span class="k">python</span> fup/rbg.py fb-ablauf
+<span class="s">  ✓ FB_Auftragsablauf · 0 Fehler</span>
+<span class="k">Programmstand</span> 8 · an das LVS gemeldet
+<span class="r">Störung</span> Ursache 7 – Fahrzeit überschritten</pre></div>
+    </div>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Was die RBG-Steuerung kann</h2>
+    <p class="sub">Das SPS-Programm für ein Regalbediengerät: Es nimmt Fahraufträge der Lagerverwaltung an, prüft und quittiert sie, fährt Fahren, Heben und Gabel und meldet Status, Position und Fehlercodes zurück. Bestand und Platzvergabe bleiben in der Lagerverwaltung.</p>
+    <div class="panes">
+      <div class="pane">
+        <h3>FUP aus dem Generator</h3>
+        <p>Die Logik entsteht in Python und geht als SimaticML nach TIA – nicht von Hand geklickt.</p>
+        <ul>
+          <li>Bausteine für Kommunikation, Auftragsablauf, Achsen und Betriebsarten</li>
+          <li>Varianten per Schalter: Belegung im LVS oder in der SPS, Achsen simuliert oder über E/A</li>
+          <li>Jeder freigegebene Stand bekommt eine Programmnummer, die das LVS anzeigt</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Auftragsablauf</h3>
+        <p>Ein Auftrag je Gasse, als Zustandsautomat.</p>
+        <ul>
+          <li>Ein-, Aus- und Umlagern; Annahme nur bei neuer Auftragsnummer, nie doppelt</li>
+          <li>Fachkontrolle am Fach: Ziel belegt oder Quelle leer wird gemeldet, eine schon aufgenommene Ladeeinheit vorher zurückgelegt</li>
+          <li>Fertig erst mit Gabel in der Mitte</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Achsen und Position</h3>
+        <p>Fahren und Heben gleichzeitig, die Gabel nur im Stand.</p>
+        <ul>
+          <li>Positionieren über Positionsschalter je Spalte und Ebene</li>
+          <li>Oder über ein Wegmesssystem in mm, mit Eilgang, Schleichgang und Stopp im Zielfenster</li>
+          <li>Nach jedem Neustart Referenzfahrt; bis dahin meldet die SPS die Position als unbekannt</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Überwachung</h3>
+        <p>Kein Warten ohne Zeitlimit, keine Bewegung ohne Kontrolle.</p>
+        <ul>
+          <li>Positionssprung, Fahr- und Gabelzeit – Zeiten einstellbar, Überwachung abschaltbar für die Inbetriebnahme</li>
+          <li>Wartezeit am Einlagerplatz: Ware fehlt → Fehler an das LVS; Ware da, aber nicht übernehmbar → Störung</li>
+          <li>Übergabe am Sensor geprüft: nach dem Aufnehmen beladen, nach dem Abgeben leer</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Störung und Wiederanlauf</h3>
+        <p>Nach dem Vorgehen im SPS-Leitfaden.</p>
+        <ul>
+          <li>Störung gespeichert bis Quittieren; danach eigener Start mit „Anlage ein“</li>
+          <li>Quittieren aus dem LVS setzt nur die Störung zurück – anlaufen kann die Anlage nur vor Ort</li>
+          <li>Abbruch vom LVS: Achsen halten, Gabel fährt in die Mitte, danach keine selbständige Fahrt</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Schnittstelle zum LVS</h3>
+        <p>20-Byte-Telegramm über TCP, 10 × INT – wie in der <a href="../schnittstellen/">Schnittstellen-Beschreibung</a>.</p>
+        <ul>
+          <li>Lebenszeichen mit Timeout, Status bei jeder Änderung</li>
+          <li>Anlauf-Bit, Programmstand, Störungsursache als Zahl</li>
+        </ul>
+        <pre class="term"><span class="k">LVS → RBG</span>  1 · Gasse 1 · Einlagern · Nr 101 · Fach 5/3/1
+<span class="k">RBG → LVS</span>  2 · Gasse 1 · Status <span class="s">1 in Arbeit</span>
+<span class="k">RBG → LVS</span>  2 · Gasse 1 · Status <span class="s">2 fertig</span> · Quittung 101</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>So arbeitest du damit</h2>
+    <p class="sub">Jede Änderung läuft über den Generator und wird in der Simulation geprüft.</p>
+    <ol class="steps">
+      <li><b>Erzeugen</b>Logik im Python-Generator ändern, Bausteine als SimaticML erzeugen und in TIA Portal einspielen.</li>
+      <li><b>Laden und testen</b>Programm in PLCSIM Advanced laden; KonviaSim spielt das Regalbediengerät, die Lagerverwaltung oder ein Test-Skript schickt die Aufträge.</li>
+      <li><b>An der Anlage prüfen</b>Was sich nicht simulieren lässt – echte Achsen, Endlagen, Sicherheitstechnik – wird vor Ort abgenommen.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Voraussetzungen</h2>
+    <dl class="fakten">
+      <div><dt>Steuerung</dt><dd>Siemens S7-1500F mit TIA Portal V21; zum Testen PLCSIM Advanced mit F-Instanz.</dd></div>
+      <div><dt>Generator</dt><dd>Python. Einspielen in TIA über den TIA-Portal-MCP oder Openness.</dd></div>
+      <div><dt>Sicherheit</dt><dd>Not-Halt, Gassentür, Endlagen und Fahrbereich bleiben in der F-Technik. Das Standardprogramm reagiert nur auf deren Freigabe.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Passt dazu</h2>
+    <p class="sub">Jedes Werkzeug funktioniert für sich – zusammen decken sie den Weg vom SPS-Programm bis zur laufenden Anlage ab.</p>
+    <div class="verwandt"><a href="../lagerverwaltung/"><img src="../img/lagerverwaltung.svg" alt=""><div><b>Lagerverwaltung</b><span>Aufträge, Bestand, Regalbediengerät</span></div></a><a href="../schnittstellen/"><img src="../img/schnittstellen.svg" alt=""><div><b>Offene Schnittstellen</b><span>Telegramm und OPC UA</span></div></a><a href="../konviasim/"><img src="../img/konviasim.svg" alt=""><div><b>KonviaSim</b><span>Anlage in 2D und 3D simulieren</span></div></a><a href="../sps-leitfaden/"><img src="../img/sps-leitfaden.svg" alt=""><div><b>SPS-Leitfaden</b><span>Vorgehen, Vorlagen, Normen</span></div></a></div>
+  </div>
+</section>
+<section>
+  <div class="wrap blaettern">
+    <a href="../schaltwerk/"><span>← vorheriges Programm</span>SchaltWerk</a>
+    <a class="weiter" href="../sps-leitfaden/"><span>nächstes Programm →</span>SPS-Leitfaden</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Taktloss · <a href="https://github.com/Taktloss" rel="noopener">github.com/Taktloss</a></span>
+      <span>Die Werkzeuge sind in Entwicklung; der Quellcode ist derzeit nicht öffentlich.</span>
+    </div>
+    <div>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Farben: Catppuccin (MIT-Lizenz). Diese Seite lädt keine externen Inhalte und setzt keine Cookies.</div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Bildbetrachter">
+  <button type="button" class="lb-nav lb-prev" aria-label="Vorheriges Bild (Pfeil links)" title="Vorheriges Bild (←)">‹</button>
+  <img alt=""><p></p>
+  <button type="button" class="lb-nav lb-next" aria-label="Nächstes Bild (Pfeil rechts)" title="Nächstes Bild (→)">›</button>
+  <button type="button" class="lb-close" aria-label="Schließen (Esc)" title="Schließen (Esc)">✕</button>
+</dialog>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<script src="../assets/seite.js"></script>
+
+</body>
+</html>

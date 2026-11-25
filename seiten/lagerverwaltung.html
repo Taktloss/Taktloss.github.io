@@ -1,0 +1,95 @@
+<section class="alt">
+  <div class="wrap">
+    <h2>Was die Lagerverwaltung kann</h2>
+    <p class="sub">Die Lagerverwaltung ist der Auftraggeber: Sie führt Fächer, Ladeeinheiten und Artikel, wählt das Fach und schickt je Gasse Ein-, Aus- und Umlageraufträge an das Regalbediengerät – an eine echte S7-1500, an KonviaSim oder an das eingebaute Test-RBG.</p>
+    <div class="panes">
+      <div class="pane">
+        <h3>Lager und Bestand</h3>
+        <p>Alles, was im Regal liegt, mit Herkunft und Verlauf.</p>
+        <ul>
+          <li>Ein-, Aus- und Umlagern, Inventur, Sperren, Rückgängig per Gegenbuchung</li>
+          <li>Einlagerstrategien je Gasse: nächster zum Gangende, zufällig, gleichmäßig über Ebenen; Auslagern nach FIFO</li>
+          <li>Regale beidseitig oder nur auf einer Seite</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Regalansicht</h3>
+        <p>Das Raster je Gasse zeigt, was du wissen willst – und nicht mehr.</p>
+        <ul>
+          <li>Zuschaltbar: Menge, Kennung, Alter, Quelle und Ziel offener Aufträge, Füllgrad</li>
+          <li>Rechte Spalte mit Auftragsliste der Gasse, RBG live und Bestand je Artikel</li>
+          <li>Hervorheben nach Artikel oder Kennung, Pfeiltasten im Raster, Umlagern per Klick auf das Ziel</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Kopplung an die SPS</h3>
+        <p>Je Gasse OPC UA, TCP-Telegramm oder Test-RBG.</p>
+        <ul>
+          <li>Lebenszeichen und Wiederverbinden; ein Auftrag je Gasse, nur wenn das RBG bereit ist</li>
+          <li>Telegramm-Verlauf je Gasse für die Fehlersuche an der SPS</li>
+          <li>OPC UA ohne Sicherheit oder signiert und verschlüsselt, optional mit Benutzer</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Wenn an der Anlage etwas passiert</h3>
+        <p>Die Lagerverwaltung sagt, was los ist, statt nur „RBG gestört“.</p>
+        <ul>
+          <li>SPS-Neustart mitten im Auftrag: als Fehler gebucht, Fächer als unklar markiert</li>
+          <li>Abbruch geht an die Steuerung und wird erst gebucht, wenn sie ihn bestätigt</li>
+          <li>Störungsursache im Klartext; Störung quittieren aus der Lagerverwaltung, gestartet wird an der Anlage</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Absturzsicher</h3>
+        <p>Ein Lager darf seine Buchungen nicht verlieren.</p>
+        <ul>
+          <li>Ein Wächter startet nach Absturz oder Hänger neu und überwacht offene Aufträge weiter, ohne einen Fahrauftrag doppelt zu schicken</li>
+          <li>Jede Buchung ist mit dem Commit auf der Platte; Prüfung der Datenbank beim Start</li>
+          <li>Automatische Sicherungen beim Start und stündlich</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Für jede Anlage wiederverwendbar</h3>
+        <p>Eine Anlage ist ein Ordner mit einer lesbaren <code>anlage.json</code>.</p>
+        <ul>
+          <li>Anlagenwahl, Vorlagen für die nächste Anlage, versionierbar mit Git</li>
+          <li>Einrichtungsassistent: Lager anlegen, Anbindung wählen, Verbindung testen, Probeauftrag</li>
+          <li>KI-Schnittstelle: liest Zustand, Aufträge und Telegramme; bedienen nur nach ausdrücklicher Freigabe, jede Aktion im Protokoll</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Bild und Demo</h2>
+    <p class="sub">Regalansicht einer Gasse. Wie Lagerverwaltung und SPS miteinander reden, kannst du in der <a href="../#demo">Demo auf der Startseite</a> selbst ausprobieren.</p>
+    <div class="gallery">
+      <button class="wide" data-cap="Lagerverwaltung: Regalansicht einer Gasse mit Belegung, Sperren und offenen Aufträgen"><img src="../img/lagerverwaltung.webp" alt="Lagerverwaltung mit Regalansicht" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>So arbeitest du damit</h2>
+    <p class="sub">Vom leeren Lager zum ersten Auftrag.</p>
+    <ol class="steps">
+      <li><b>Lager anlegen</b>Im Einrichtungsassistenten Gasse, Regalseiten, Spalten und Ebenen eingeben; die Vorschau zeigt die Zahl der Fächer.</li>
+      <li><b>Anbinden und testen</b>Test-RBG, KonviaSim oder echte Steuerung wählen, über OPC UA oder TCP. „Verbindung testen“ ordnet Fehler ein und gibt Hinweise.</li>
+      <li><b>Aufträge fahren</b>Probeauftrag schicken, danach ein-, aus- und umlagern. Steht eine Ladeeinheit am Einlagerplatz, legt die Lagerverwaltung den Einlagerauftrag selbst an.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Voraussetzungen</h2>
+    <dl class="fakten">
+      <div><dt>System</dt><dd>Windows; .NET ist im Paket enthalten. Installieren und aktualisieren über den SPS-Agent.</dd></div>
+      <div><dt>Daten</dt><dd>Lokale SQLite-Datenbank im Anlagen-Ordner – kein Datenbankserver nötig.</dd></div>
+      <div><dt>Gegenstelle</dt><dd>S7-1500 über OPC UA oder TCP-Telegramm, KonviaSim oder das eingebaute Test-RBG zum Ausprobieren ohne Steuerung.</dd></div>
+    </dl>
+  </div>
+</section>
