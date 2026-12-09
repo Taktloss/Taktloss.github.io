@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taktloss – Werkzeuge für SPS und Fördertechnik</title>
-<meta name="description" content="SPS-Agent, KonviaSim, SPS-Git, Lagerverwaltung, SchaltWerk und weitere Werkzeuge für SPS-Programmierung, Simulation und Inbetriebnahme von Förderanlagen.">
+<meta name="description" content="SPS-Agent, TwinReAction, SPS-Git, Lagerverwaltung, SchaltWerk und weitere Werkzeuge für SPS-Programmierung, Simulation und Inbetriebnahme von Förderanlagen.">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="img/sps-agent.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/seite.css">
@@ -34,7 +34,7 @@
       <p class="lead">Simulieren, versionieren, analysieren, einlagern, Schaltpläne zeichnen: Programme für alle, die Förderanlagen programmieren, testen und in Betrieb nehmen. Im Mittelpunkt steht der <b>SPS-Agent</b> – ein KI-Assistent, der TIA Portal liest und (mit deiner Freigabe) schreibt, die Simulation steuert und alle Werkzeuge installiert.</p>
       <div class="cta">
         <a class="btn primary" href="sps-agent/">SPS-Agent ansehen</a>
-        <a class="btn ghost" href="konviasim/">KonviaSim</a>
+        <a class="btn ghost" href="twinreaction/">TwinReAction</a>
         <a class="btn ghost" href="#programme">Alle Programme</a>
       </div>
       <div class="stats">
@@ -75,20 +75,20 @@
         <div class="body">
           <h3><img src="img/sps-agent.svg" alt="">SPS-Agent <span class="tag">die Zentrale</span></h3>
           <p>Ein KI-Assistent im Browser für Förderanlagen mit TIA Portal: liest Bausteine, schreibt mit deiner Freigabe, steuert die Simulation und installiert alle Werkzeuge.</p>
-          <ul><li>Lesen ohne Rückfrage – alles, was ändert, erscheint als Karte zum Erlauben</li><li>Prüfschritte in KonviaSim fahren und auswerten</li><li>Willkommens-Assistent richtet alles ein, Updates mit einem Klick</li></ul>
+          <ul><li>Lesen ohne Rückfrage – alles, was ändert, erscheint als Karte zum Erlauben</li><li>Prüfschritte in TwinReAction fahren und auswerten</li><li>Willkommens-Assistent richtet alles ein, Updates mit einem Klick</li></ul>
           <div class="meta"><span class="chip">Python</span><span class="chip">Browser</span><span class="chip">Claude</span><span class="chip">Windows · Linux</span></div>
           <span class="mehr-link">Mehr zu SPS-Agent →</span>
         </div>
       </a>
 
-      <a class="card gross" href="konviasim/" data-tags="nutzbar">
-        <div class="shot bild"><img src="img/konviasim-2d.webp" alt="KonviaSim Hauptfenster mit 2D-Layout" loading="lazy"></div>
+      <a class="card gross" href="twinreaction/" data-tags="nutzbar">
+        <div class="shot bild"><img src="img/konviasim-2d.webp" alt="TwinReAction Hauptfenster mit 2D-Layout" loading="lazy"></div>
         <div class="body">
-          <h3><img src="img/konviasim.svg" alt="">KonviaSim <span class="tag">Digitaler Zwilling</span></h3>
+          <h3><img src="img/twinreaction.svg" alt="">TwinReAction <span class="tag">Digitaler Zwilling</span></h3>
           <p>Förderanlagen virtuell in Betrieb nehmen: Layout zeichnen, SPS anbinden und Pakete laufen lassen, lange bevor die erste Rollenbahn steht.</p>
           <ul><li>Layout in 2D, Anlage in 3D – vom Rollenförderer bis zum Regalbediengerät</li><li>Mit echter SPS-Logik über PLCSIM Advanced oder eingebauter Schein-SPS</li><li>Automatische Tests, Kopplungs-Assistent, Schnittstelle zur Lagerverwaltung</li></ul>
           <div class="meta"><span class="chip">.NET 10</span><span class="chip">Avalonia</span><span class="chip">OpenGL</span><span class="chip">Windows · Linux</span></div>
-          <span class="mehr-link">Mehr zu KonviaSim →</span>
+          <span class="mehr-link">Mehr zu TwinReAction →</span>
         </div>
       </a>
 
@@ -107,7 +107,7 @@
         <div class="shot bild"><img src="img/lagerverwaltung.webp" alt="Lagerverwaltung mit Regalansicht" loading="lazy"></div>
         <div class="body">
           <h3><img src="img/lagerverwaltung.svg" alt="">Lagerverwaltung <span class="tag peach">neu</span></h3>
-          <p>Lagerverwaltung für Gassen mit Regalbediengerät: Fächer, Bestand, Artikel und Aufträge – angebunden an die echte SPS oder an KonviaSim.</p>
+          <p>Lagerverwaltung für Gassen mit Regalbediengerät: Fächer, Bestand, Artikel und Aufträge – angebunden an die echte SPS oder an TwinReAction.</p>
           <ul><li>Ein-, Aus- und Umlagern, Inventur, Sperren</li><li>Absturzsicher: Wächter setzt offene Aufträge sicher fort</li><li>OPC UA oder TCP-Telegramm, KI-Schnittstelle mit Freigabe</li></ul>
           <div class="meta"><span class="chip">.NET 8</span><span class="chip">Avalonia</span><span class="chip">OPC UA</span><span class="chip">lokale Datenbank</span></div>
           <span class="mehr-link">Mehr zu Lagerverwaltung →</span>
@@ -134,7 +134,7 @@
         <div class="body">
           <h3><img src="img/rbg-steuerung.svg" alt="">RBG-Steuerung <span class="tag green">nutzbar</span></h3>
           <p>Die SPS-Seite zur Lagerverwaltung: Steuerung eines Regalbediengeräts für S7-1500F, komplett in FUP – erzeugt aus einem Python-Generator.</p>
-          <ul><li>Fahren, Heben, Gabel über Positionsschalter</li><li>Abbruch vom LVS, Störungsursache im Klartext</li><li>Gegen KonviaSim und PLCSIM getestet</li></ul>
+          <ul><li>Fahren, Heben, Gabel über Positionsschalter</li><li>Abbruch vom LVS, Störungsursache im Klartext</li><li>Gegen TwinReAction und PLCSIM getestet</li></ul>
           <div class="meta"><span class="chip">S7-1500F</span><span class="chip">FUP</span><span class="chip">Python</span><span class="chip">TCP</span></div>
           <span class="mehr-link">Mehr zu RBG-Steuerung →</span>
         </div>
@@ -192,7 +192,7 @@
 <span class="c"># oder OPC UA: ns=2;s=RBG2 Auftrag</span></pre></div>
         <div class="body">
           <h3><img src="img/schnittstellen.svg" alt="">Offene Schnittstellen <span class="tag blue">Spezifikation</span></h3>
-          <p>KonviaSim und Lagerverwaltung sprechen dieselbe, einfache Sprache wie eine echte Steuerung – damit lässt sich auch ein fremdes LVS oder die eigene SPS anbinden.</p>
+          <p>TwinReAction und Lagerverwaltung sprechen dieselbe, einfache Sprache wie eine echte Steuerung – damit lässt sich auch ein fremdes LVS oder die eigene SPS anbinden.</p>
           <ul><li>20-Byte-Telegramm: Auftrag, Fach, Quittung, Status als INT</li><li>OPC UA mit Int16/Boolean-Variablen</li><li>Abwärtskompatibel erweitert</li></ul>
           <div class="meta"><span class="chip">OPC UA</span><span class="chip">TCP</span><span class="chip">S7-kompatibel</span></div>
           <span class="mehr-link">Mehr zu Offene Schnittstellen →</span>
@@ -247,10 +247,10 @@
   <div class="wrap">
     <h2>Zusammenspiel</h2>
     <p class="sub">Programmieren in TIA, versionieren mit SPS-Git, testen am digitalen Zwilling, Schaltplan dazu – und der SPS-Agent hält alles zusammen.</p>
-    <div class="flow" role="img" aria-label="TIA Portal und SPS-Programm, verbunden mit PLCSIM, KonviaSim und Lagerverwaltung">
+    <div class="flow" role="img" aria-label="TIA Portal und SPS-Programm, verbunden mit PLCSIM, TwinReAction und Lagerverwaltung">
       <div class="node"><b>TIA Portal</b><span>SPS-Programm</span></div>
       <div class="arrow"><b>⇄</b><span class="wire"></span>PLCSIM</div>
-      <a class="node main node-link" href="konviasim/"><b>KonviaSim</b><span>Anlage in 2D/3D</span></a>
+      <a class="node main node-link" href="twinreaction/"><b>TwinReAction</b><span>Anlage in 2D/3D</span></a>
       <div class="arrow"><b>⇄</b><span class="wire"></span>OPC UA · TCP</div>
       <a class="node node-link" href="lagerverwaltung/"><b>Lagerverwaltung</b><span>Aufträge, Bestand</span></a>
     </div>

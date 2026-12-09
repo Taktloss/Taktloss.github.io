@@ -1,7 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwinReAction – die komplette Anlage, die auf deine SPS reagiert</title>
+<meta name="description" content="Förderanlagen virtuell in Betrieb nehmen: Layout zeichnen, SPS anbinden und Pakete laufen lassen, lange bevor die erste Rollenbahn steht.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="../img/twinreaction.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/seite.css">
+</head>
+<body>
+<!-- Erzeugt mit bauen.py aus vorlage.html und seiten/ – hier nicht von Hand ändern -->
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href=".././"><span class="pulse">⏚</span>Taktloss</a>
+    <nav class="links">
+      <a href="../#programme">Programme</a>
+      <a href="../#demo">Ausprobieren</a>
+      <a href="../#zusammenspiel">Zusammenspiel</a>
+      <a href="../#installieren">Installieren</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell oder dunkel umschalten">◐ System</button>
+  </div>
+</header>
+
+<main>
+<section class="phero">
+  <div class="wrap">
+    <a class="crumb" href="../#programme">← Alle Programme</a>
+    <div class="grid">
+      <div>
+        <div class="kopf"><img src="../img/twinreaction.svg" alt=""><div><h1>TwinReAction</h1><span class="tag">Digitaler Zwilling</span></div></div>
+        <p class="lead">Die komplette Anlage, die auf deine SPS reagiert: Layout zeichnen, SPS über PLCSIM Advanced anbinden und Pakete in 2D und 3D laufen lassen, lange bevor die erste Rollenbahn steht. Früher hieß das Programm KonviaSim.</p>
+        <div class="cta">
+          <a class="btn primary" href="../#installieren">Installieren</a>
+          <a class="btn ghost" href="../#programme">Alle Programme</a>
+        </div>
+        <div class="meta" style="margin-top:22px;display:flex;gap:8px;flex-wrap:wrap"><span class="chip">.NET 10</span><span class="chip">Avalonia</span><span class="chip">OpenGL</span><span class="chip">Windows · Linux</span></div>
+      </div>
+      <div class="bildrahmen"><button type="button" data-cap="TwinReAction Hauptfenster mit 2D-Layout"><img src="../img/konviasim-2d.webp" alt="TwinReAction Hauptfenster mit 2D-Layout"></button></div>
+    </div>
+  </div>
+</section>
 <section class="alt">
   <div class="wrap">
-    <h2>Was KonviaSim kann</h2>
-    <p class="sub">Du zeichnest die Anlage, KonviaSim lässt Pakete laufen und tauscht die Signale mit einer virtuellen S7-1500 aus. So testest du dein TIA-Programm, bevor die erste Rollenbahn steht.</p>
+    <h2>Was TwinReAction kann</h2>
+    <p class="sub">Du zeichnest die Anlage, TwinReAction lässt Pakete laufen und tauscht die Signale mit einer virtuellen S7-1500 aus. So testest du dein TIA-Programm, bevor die erste Rollenbahn steht.</p>
     <div class="panes">
       <div class="pane">
         <h3>Layout in 2D, Anlage in 3D</h3>
@@ -14,7 +59,7 @@
       </div>
       <div class="pane">
         <h3>Mit echter SPS-Logik</h3>
-        <p>Dein SPS-Programm läuft in PLCSIM Advanced, KonviaSim liefert die Sensoren und liest die Ausgänge.</p>
+        <p>Dein SPS-Programm läuft in PLCSIM Advanced, TwinReAction liefert die Sensoren und liest die Ausgänge.</p>
         <ul>
           <li>PLCSIM auf demselben PC oder über die PLCSIM-Brücke im Netz</li>
           <li>Hängt sich an eine laufende Instanz an, ohne sie auszuschalten; Ausgänge im STOP wie bei einer echten CPU</li>
@@ -70,9 +115,9 @@
 <section>
   <div class="wrap">
     <h2>Bilder</h2>
-    <p class="sub">Aufnahmen aus KonviaSim, 2D-Layout und 3D-Ansicht.</p>
+    <p class="sub">Aufnahmen aus TwinReAction, 2D-Layout und 3D-Ansicht.</p>
     <div class="gallery">
-      <button class="wide" data-cap="2D-Layout mit laufenden Paketen und Signalliste (Farbschema Catppuccin Mocha)"><img src="../img/konviasim-2d.webp" alt="KonviaSim Hauptfenster mit 2D-Layout" loading="lazy"></button>
+      <button class="wide" data-cap="2D-Layout mit laufenden Paketen und Signalliste (Farbschema Catppuccin Mocha)"><img src="../img/konviasim-2d.webp" alt="TwinReAction Hauptfenster mit 2D-Layout" loading="lazy"></button>
       <button data-cap="Anlage in der 3D-Ansicht"><img src="../img/3d-uebersicht.webp" alt="Förderanlage in 3D" loading="lazy"></button>
       <button data-cap="Kleinteilelager mit Regalbediengerät"><img src="../img/3d-rbg-akl.webp" alt="Kleinteilelager in 3D" loading="lazy"></button>
       <button data-cap="Hochregal mit Paletten"><img src="../img/3d-rbg-paletten.webp" alt="Hochregal in 3D" loading="lazy"></button>
@@ -145,3 +190,39 @@
     </dl>
   </div>
 </section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Passt dazu</h2>
+    <p class="sub">Jedes Werkzeug funktioniert für sich – zusammen decken sie den Weg vom SPS-Programm bis zur laufenden Anlage ab.</p>
+    <div class="verwandt"><a href="../sps-agent/"><img src="../img/sps-agent.svg" alt=""><div><b>SPS-Agent</b><span>KI-Assistent für TIA und Simulation</span></div></a><a href="../lagerverwaltung/"><img src="../img/lagerverwaltung.svg" alt=""><div><b>Lagerverwaltung</b><span>Aufträge, Bestand, Regalbediengerät</span></div></a><a href="../rbg-steuerung/"><img src="../img/rbg-steuerung.svg" alt=""><div><b>RBG-Steuerung</b><span>SPS-Programm für das RBG</span></div></a><a href="../schnittstellen/"><img src="../img/schnittstellen.svg" alt=""><div><b>Offene Schnittstellen</b><span>Telegramm und OPC UA</span></div></a></div>
+  </div>
+</section>
+<section>
+  <div class="wrap blaettern">
+    <a href="../sps-agent/"><span>← vorheriges Programm</span>SPS-Agent</a>
+    <a class="weiter" href="../spsgit/"><span>nächstes Programm →</span>SPS-Git</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Taktloss · <a href="https://github.com/Taktloss" rel="noopener">github.com/Taktloss</a></span>
+      <span>Die Werkzeuge sind in Entwicklung; der Quellcode ist derzeit nicht öffentlich.</span>
+    </div>
+    <div>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Farben: Catppuccin (MIT-Lizenz). Diese Seite lädt keine externen Inhalte und setzt keine Cookies.</div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Bildbetrachter">
+  <button type="button" class="lb-nav lb-prev" aria-label="Vorheriges Bild (Pfeil links)" title="Vorheriges Bild (←)">‹</button>
+  <img alt=""><p></p>
+  <button type="button" class="lb-nav lb-next" aria-label="Nächstes Bild (Pfeil rechts)" title="Nächstes Bild (→)">›</button>
+  <button type="button" class="lb-close" aria-label="Schließen (Esc)" title="Schließen (Esc)">✕</button>
+</dialog>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<script src="../assets/seite.js"></script>
+
+</body>
+</html>
