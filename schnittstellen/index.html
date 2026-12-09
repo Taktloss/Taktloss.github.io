@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Offene Schnittstellen – Telegramm und OPC UA zwischen LVS und SPS</title>
-<meta name="description" content="KonviaSim und Lagerverwaltung sprechen dieselbe, einfache Sprache wie eine echte Steuerung – damit lässt sich auch ein fremdes LVS oder die eigene SPS anbinden.">
+<meta name="description" content="TwinReAction und Lagerverwaltung sprechen dieselbe, einfache Sprache wie eine echte Steuerung – damit lässt sich auch ein fremdes LVS oder die eigene SPS anbinden.">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="../img/schnittstellen.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/seite.css">
@@ -49,7 +49,7 @@
 <section class="alt">
   <div class="wrap">
     <h2>Was die Schnittstellen festlegen</h2>
-    <p class="sub">Lagerverwaltung, KonviaSim und die RBG-Steuerung sprechen dieselbe einfache Sprache: ein Satz Signale je Gasse, übertragen als 20-Byte-Telegramm oder über OPC UA. Damit lässt sich auch ein fremdes Lagerverwaltungssystem oder die eigene SPS anbinden. Zum Ausprobieren: die <a href="../#demo">Demo auf der Startseite</a>.</p>
+    <p class="sub">Lagerverwaltung, TwinReAction und die RBG-Steuerung sprechen dieselbe einfache Sprache: ein Satz Signale je Gasse, übertragen als 20-Byte-Telegramm oder über OPC UA. Damit lässt sich auch ein fremdes Lagerverwaltungssystem oder die eigene SPS anbinden. Zum Ausprobieren: die <a href="../#demo">Demo auf der Startseite</a>.</p>
     <div class="panes">
       <div class="pane">
         <h3>Ein Satz Signale</h3>
@@ -74,7 +74,7 @@
         <p>Die Signale als Variablen auf dem OPC-UA-Server der Steuerung.</p>
         <ul>
           <li>S7-1500: DB mit einer Struktur je Gasse, z. B. <code>ns=3;s="DB_LVS"."Gasse1"."Auftrag"</code></li>
-          <li>KonviaSim: <code>ns=2;s=RBG2 Auftrag</code>; jede NodeId einzeln änderbar</li>
+          <li>TwinReAction: <code>ns=2;s=RBG2 Auftrag</code>; jede NodeId einzeln änderbar</li>
           <li>Int16 und Boolean; ohne Sicherheit oder Basic256Sha256, optional mit Benutzer</li>
         </ul>
       </div>
@@ -197,7 +197,7 @@
     <p class="sub">Für eine eigene Steuerung oder ein eigenes LVS.</p>
     <ol class="steps">
       <li><b>Weg wählen</b>TCP-Telegramm (Steuerung als Server, Port 2000 + Gasse) oder OPC UA (Variablen je Gasse, von OPC UA schreibbar).</li>
-      <li><b>Gegenstelle zum Testen</b>KonviaSim im Modus „Auftrag per Telegramm“ oder das Test-RBG der Lagerverwaltung antworten wie eine echte Steuerung.</li>
+      <li><b>Gegenstelle zum Testen</b>TwinReAction im Modus „Auftrag per Telegramm“ oder das Test-RBG der Lagerverwaltung antworten wie eine echte Steuerung.</li>
       <li><b>Telegramme mitlesen</b>Die Lagerverwaltung zeigt den Verlauf je Gasse mit Rohwerten und Bedeutung – so siehst du Sendetakt, Lücken und Codes direkt.</li>
     </ol>
   </div>
@@ -217,7 +217,7 @@
   <div class="wrap">
     <h2>Passt dazu</h2>
     <p class="sub">Jedes Werkzeug funktioniert für sich – zusammen decken sie den Weg vom SPS-Programm bis zur laufenden Anlage ab.</p>
-    <div class="verwandt"><a href="../lagerverwaltung/"><img src="../img/lagerverwaltung.svg" alt=""><div><b>Lagerverwaltung</b><span>Aufträge, Bestand, Regalbediengerät</span></div></a><a href="../rbg-steuerung/"><img src="../img/rbg-steuerung.svg" alt=""><div><b>RBG-Steuerung</b><span>SPS-Programm für das RBG</span></div></a><a href="../konviasim/"><img src="../img/konviasim.svg" alt=""><div><b>KonviaSim</b><span>Anlage in 2D und 3D simulieren</span></div></a><a href="../sps-leitfaden/"><img src="../img/sps-leitfaden.svg" alt=""><div><b>SPS-Leitfaden</b><span>Vorgehen, Vorlagen, Normen</span></div></a></div>
+    <div class="verwandt"><a href="../lagerverwaltung/"><img src="../img/lagerverwaltung.svg" alt=""><div><b>Lagerverwaltung</b><span>Aufträge, Bestand, Regalbediengerät</span></div></a><a href="../rbg-steuerung/"><img src="../img/rbg-steuerung.svg" alt=""><div><b>RBG-Steuerung</b><span>SPS-Programm für das RBG</span></div></a><a href="../twinreaction/"><img src="../img/twinreaction.svg" alt=""><div><b>TwinReAction</b><span>Anlage in 2D und 3D simulieren</span></div></a><a href="../sps-leitfaden/"><img src="../img/sps-leitfaden.svg" alt=""><div><b>SPS-Leitfaden</b><span>Vorgehen, Vorlagen, Normen</span></div></a></div>
   </div>
 </section>
 <section>

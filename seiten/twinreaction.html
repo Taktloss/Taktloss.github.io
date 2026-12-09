@@ -1,0 +1,147 @@
+<section class="alt">
+  <div class="wrap">
+    <h2>Was TwinReAction kann</h2>
+    <p class="sub">Du zeichnest die Anlage, TwinReAction lässt Pakete laufen und tauscht die Signale mit einer virtuellen S7-1500 aus. So testest du dein TIA-Programm, bevor die erste Rollenbahn steht.</p>
+    <div class="panes">
+      <div class="pane">
+        <h3>Layout in 2D, Anlage in 3D</h3>
+        <p>Aus dem 2D-Layout entsteht automatisch eine 3D-Anlage mit drehenden Rollen, Strahlen und Schaltschrank.</p>
+        <ul>
+          <li>Rollen- und Gurtförderer, Eckumsetzer, Drehtische, Senkrechtförderer, Umreifer, Stapler, Verfahrwagen, Regalbediengeräte</li>
+          <li>Schnelllauf- und Brandschutztore, Aufzug mit Schachttüren, Sortierband mit Pushern, Tank mit Mischer</li>
+          <li>Förderer nach Katalog: Kurven mit Innenradius und konischen Rollen, Lichtgitter mit Muting, Schutztüren mit Zuhaltung</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Mit echter SPS-Logik</h3>
+        <p>Dein SPS-Programm läuft in PLCSIM Advanced, TwinReAction liefert die Sensoren und liest die Ausgänge.</p>
+        <ul>
+          <li>PLCSIM auf demselben PC oder über die PLCSIM-Brücke im Netz</li>
+          <li>Hängt sich an eine laufende Instanz an, ohne sie auszuschalten; Ausgänge im STOP wie bei einer echten CPU</li>
+          <li>Schein-SPS mit einfachen Regeln zum Ausprobieren ohne TIA, auch unter Linux</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Kopplung mit Assistent</h3>
+        <p>„Warum bewegt sich nichts?“ – der Assistent geht es Schritt für Schritt mit dir durch.</p>
+        <ul>
+          <li>Weg wählen, Verbindung testen, mit Hinweisen, woran es hakt</li>
+          <li>Signale zuordnen und im Testlauf sehen, ob die SPS die Lichtschranke sieht</li>
+          <li>Lichtschranken, Motoren, Not-Halt, Schutztüren, Scanner, Zahlenwerte (INT); Signalverlauf, Statistik, Meldungen</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Regalbediengerät und Lager</h3>
+        <p>Kleinteilelager und Hochregal, gesteuert von der SPS oder von einer Lagerverwaltung.</p>
+        <ul>
+          <li>Achsen einzeln: die SPS fährt Fahren, Heben und Gabel über Positionsschalter, mit Fachbelegung und Ein-/Auslagerförderern</li>
+          <li>Übernommen wird im ganzen Bereich des Positionsschalters, wie an der echten Anlage</li>
+          <li>Aufträge von der Lagerverwaltung per OPC UA oder TCP-Telegramm, mit Anlauf, Programmstand und Quittieren</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Automatische Tests</h3>
+        <p>Ein Testablauf ist eine kurze Textliste, die nach jeder Programmänderung mit einem Klick nachläuft.</p>
+        <ul>
+          <li>Störungen gezielt auslösen: Lichtschranke klebt, Antrieb läuft nicht an, Paket klemmt</li>
+          <li>Prüfprogramm für die Kommandozeile, ohne Fenster und ohne PLCSIM</li>
+          <li>Steuerbar durch den SPS-Agent über die KI-Schnittstelle</li>
+        </ul>
+        <pre class="term"><span class="c"># Paket von 20.1 in die Bahn 90</span>
+<span class="k">anlage ein</span>
+<span class="k">aufgeben</span> 20.1 ziel 90 als A
+<span class="k">erwarte</span> paket A auf 90 in 120 s
+<span class="k">erwarte</span> keine störung
+<span class="s">✓ bestanden</span></pre>
+      </div>
+      <div class="pane">
+        <h3>Angenehm im Alltag</h3>
+        <p>Fenster und Werkzeuge so, wie du sie brauchst.</p>
+        <ul>
+          <li>Seitenleiste, Bibliothek und Protokoll abdocken; 3D in eigenem Fenster auf dem zweiten Bildschirm</li>
+          <li>Layout aus Bild (Skizze oder Hallenplan, die KI zeichnet einen Entwurf) und aus einem EPLAN-PDF</li>
+          <li>Rückgängig überall, Bibliothek mit Suche, Farbschemata, Deutsch und Englisch, Updates aus dem Programm</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Bilder</h2>
+    <p class="sub">Aufnahmen aus TwinReAction, 2D-Layout und 3D-Ansicht.</p>
+    <div class="gallery">
+      <button class="wide" data-cap="2D-Layout mit laufenden Paketen und Signalliste (Farbschema Catppuccin Mocha)"><img src="../img/konviasim-2d.webp" alt="TwinReAction Hauptfenster mit 2D-Layout" loading="lazy"></button>
+      <button data-cap="Anlage in der 3D-Ansicht"><img src="../img/3d-uebersicht.webp" alt="Förderanlage in 3D" loading="lazy"></button>
+      <button data-cap="Kleinteilelager mit Regalbediengerät"><img src="../img/3d-rbg-akl.webp" alt="Kleinteilelager in 3D" loading="lazy"></button>
+      <button data-cap="Hochregal mit Paletten"><img src="../img/3d-rbg-paletten.webp" alt="Hochregal in 3D" loading="lazy"></button>
+      <button data-cap="Schaltschrank mit Bedienpanel"><img src="../img/3d-schaltschrank-hmi.webp" alt="Schaltschrank in 3D" loading="lazy"></button>
+      <button data-cap="Umreifer"><img src="../img/3d-umreifer.webp" alt="Umreifer in 3D" loading="lazy"></button>
+      <button data-cap="IBC-Innenbehälter als Fördergut"><img src="../img/3d-ibc-blase.webp" alt="IBC-Innenbehälter in 3D" loading="lazy"></button>
+      <button data-cap="Lichtschranke in Blockbauform mit M12-Stecker"><img src="../img/3d-lichtschranke-block.webp" alt="Lichtschranke in 3D" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>So arbeitest du damit</h2>
+    <p class="sub">Vom leeren Projekt zur laufenden Simulation.</p>
+    <ol class="steps">
+      <li><b>Anlage zeichnen</b>Förderer aufziehen, Lichtschranken und Taster setzen – oder mit dem Beispielprojekt anfangen. Ohne SPS laufen die Pakete sofort.</li>
+      <li><b>SPS anbinden</b>Der Kopplungs-Assistent legt die PLCSIM-Instanz an; du lädst das Programm aus TIA, schaltest auf RUN und ordnest die Signale zu.</li>
+      <li><b>Laufen lassen und prüfen</b>Pakete aufgeben, Störungen auslösen, Testabläufe fahren. Nach jeder Programmänderung läuft dieselbe Prüfung wieder.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Einstellungen: einfach bis Experte</h2>
+    <p class="sub">Jedes Teil läuft ohne weitere Einstellung. Wer es genauer braucht, schaltet in den Eigenschaften zugeklappte Abschnitte dazu – was nicht eingeschaltet ist, wirkt nicht.</p>
+    <dl class="fakten">
+      <div><dt>Einfach</dt><dd>Id, Lage, SPS-Adresse oder Variablenname, Förderrichtung – genug, um das Layout aufzubauen und die SPS zu koppeln.</dd></div>
+      <div><dt>Mittel</dt><dd>Geschwindigkeit, Zeiten, Antriebs-, Hub- und Endlagen-Signale, eingebaute Bauteile wie Tor, Stapler oder Umreifer – die Anlage wie gebaut, mit echten Taktzeiten.</dd></div>
+      <div><dt>Experte</dt><dd>Schaltverhalten wie im Datenblatt, Initiator- und Leser-Modell, Antriebsmodell, Drehgeber, Vorabschaltung, Daten-Handshake des Keyence-Lesers – um das SPS-Programm gegen echte Geräteeigenschaften und Fehlerbilder zu prüfen.</dd></div>
+    </dl>
+    <div class="panes">
+      <div class="pane">
+        <h3>Projekt</h3>
+        <ul>
+          <li>Layout, Bedienung, Tippbetrieb, Pakete und Barcodes</li>
+          <li>Abläufe: Hub- und Drehzeiten, Werker, Handarbeitsplatz, Bahn leeren, Kollisionen</li>
+          <li>Ziel und Scanner zur SPS, Schein-SPS, HMI-Meldungen, Lagerverwaltung</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Förderer</h3>
+        <ul>
+          <li>Art, Form, Geschwindigkeit, Antrieb und Störungen</li>
+          <li>Eckumsetzer, Drehtisch, Pusher, Senkrechtförderer, Verfahrwagen</li>
+          <li>Tor, Stapler, Umreifer, Lichtschranken am Förderer, 3D-Modell</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Elemente und Geräte</h3>
+        <ul>
+          <li>Taster, Schalter, Leuchten, Lichtschranken, Initiatoren, Stopper</li>
+          <li>Lichtgitter, Schutztüren, Schutzzaun; Scanner mit Keyence-Abbild</li>
+          <li>Regalbediengerät, Tank mit Mischer, Paletten-Entstapler; Antriebe von Schütz bis SEW und ConveyLinx</li>
+        </ul>
+      </div>
+    </div>
+    <p class="sub">Faustregel: Expertenhaken nur setzen, wenn das Gerät an der Anlage genauso eingestellt ist – sonst prüft man das SPS-Programm gegen ein Verhalten, das es dort nicht gibt.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Voraussetzungen</h2>
+    <dl class="fakten">
+      <div><dt>System</dt><dd>Windows oder Linux; .NET ist im Paket enthalten. Die 3D-Ansicht braucht OpenGL.</dd></div>
+      <div><dt>Mit SPS</dt><dd>PLCSIM Advanced und TIA Portal für das SPS-Programm. Von Linux oder einem anderen PC aus über die PLCSIM-Brücke.</dd></div>
+      <div><dt>Ohne SPS</dt><dd>Simulation ohne SPS oder mit der eingebauten Schein-SPS – ganz ohne Siemens-Software.</dd></div>
+    </dl>
+  </div>
+</section>

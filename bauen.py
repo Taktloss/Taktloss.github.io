@@ -16,6 +16,8 @@ HIER = Path(__file__).resolve().parent
 VORLAGE = (HIER / 'vorlage.html').read_text(encoding='utf-8')
 PROGRAMME = json.loads((HIER / 'programme.json').read_text(encoding='utf-8'))
 NACH_SLUG = {p['slug']: p for p in PROGRAMME}
+# alte Adressen → neue (Umbenennung); die alte Seite leitet weiter, damit Links und Lesezeichen gehen
+UMLEITUNGEN = {'konviasim': 'twinreaction'}
 NAV = [('programme', 'Programme'), ('demo', 'Ausprobieren'), ('zusammenspiel', 'Zusammenspiel'), ('installieren', 'Installieren')]
 
 
@@ -117,7 +119,7 @@ def main():
     start = start.replace('{{programme}}', '\n\n'.join(karte(p) for p in PROGRAMME))
     (HIER / 'index.html').write_text(seite(
         'Taktloss – Werkzeuge für SPS und Fördertechnik',
-        'SPS-Agent, KonviaSim, SPS-Git, Lagerverwaltung, SchaltWerk und weitere Werkzeuge für SPS-Programmierung, '
+        'SPS-Agent, TwinReAction, SPS-Git, Lagerverwaltung, SchaltWerk und weitere Werkzeuge für SPS-Programmierung, '
         'Simulation und Inbetriebnahme von Förderanlagen.', '', start, 'sps-agent.svg',
         '<script src="assets/demo.js"></script>'), encoding='utf-8')
     for p in PROGRAMME:
@@ -127,7 +129,17 @@ def main():
         (ordner / 'index.html').write_text(seite(
             p['titel'], p['kurz'], '../', kopfbereich(p) + '\n' + inhalt.strip() + '\n' + fussbereich(p), p['logo']),
             encoding='utf-8')
-    print(f'ok: Startseite und {len(PROGRAMME)} Programmseiten')
+    for alt, neu in UMLEITUNGEN.items():
+        ordner = HIER / alt
+        ordner.mkdir(exist_ok=True)
+        name = escape(NACH_SLUG[neu]['name'])
+        (ordner / 'index.html').write_text(f'''<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>{name}</title>
+<meta http-equiv="refresh" content="0; url=../{neu}/"><link rel="canonical" href="https://taktloss.github.io/{neu}/">
+<meta name="robots" content="noindex"></head>
+<body><p>Diese Seite ist umgezogen: <a href="../{neu}/">{name}</a></p></body></html>
+''', encoding='utf-8')
+    print(f'ok: Startseite und {len(PROGRAMME)} Programmseiten, {len(UMLEITUNGEN)} Umleitung(en)')
     return 0
 
 
