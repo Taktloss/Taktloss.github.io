@@ -19,6 +19,7 @@ NACH_SLUG = {p['slug']: p for p in PROGRAMME}
 # alte Adressen → neue (Umbenennung); die alte Seite leitet weiter, damit Links und Lesezeichen gehen
 UMLEITUNGEN = {'konviasim': 'twinreaction'}
 NAV = [('programme', 'Programme'), ('demo', 'Ausprobieren'), ('zusammenspiel', 'Zusammenspiel'), ('installieren', 'Installieren')]
+NAV_PROJEKTE = '<a href="/projekte/">GitHub-Projekte</a>'
 
 
 def tag(p):
@@ -102,6 +103,7 @@ def fussbereich(p):
 
 def seite(titel, beschreibung, w, inhalt, favicon, skripte=''):
     nav = '\n'.join(f'      <a href="{"#" if not w else w + "#"}{z}">{t}</a>' for z, t in NAV)
+    nav += '\n      ' + NAV_PROJEKTE
     ersetzt = {'{{titel}}': escape(titel), '{{beschreibung}}': escape(beschreibung), '{{nav}}': nav,
                '{{inhalt}}': inhalt, '{{favicon}}': favicon, '{{skripte}}': skripte, '{{w}}': w}
     t = VORLAGE
@@ -112,6 +114,8 @@ def seite(titel, beschreibung, w, inhalt, favicon, skripte=''):
 
 def main():
     fehler = [p['slug'] for p in PROGRAMME if not (HIER / 'seiten' / f'{p["slug"]}.html').exists()]
+    if not (HIER / 'seiten' / 'projekte.html').exists():
+        fehler.append('projekte')
     if fehler:
         print('Es fehlen Seiten:', ', '.join(f'seiten/{s}.html' for s in fehler))
         return 1
@@ -122,6 +126,13 @@ def main():
         'SPS-Agent, TwinReAction, SPS-Git, Lagerverwaltung, SchaltWerk und weitere Werkzeuge für SPS-Programmierung, '
         'Simulation und Inbetriebnahme von Förderanlagen.', '', start, 'sps-agent.svg',
         '<script src="assets/demo.js"></script>'), encoding='utf-8')
+    projekte = (HIER / 'seiten' / 'projekte.html').read_text(encoding='utf-8')
+    (HIER / 'projekte').mkdir(exist_ok=True)
+    (HIER / 'projekte' / 'index.html').write_text(seite(
+        'Öffentliche Projekte und Tools – Taktloss',
+        'Öffentliche Projekte und Tools von Taktloss auf GitHub.',
+        '../', projekte, 'sps-agent.svg', '<script src="../assets/projekte.js"></script>'),
+        encoding='utf-8')
     for p in PROGRAMME:
         inhalt = (HIER / 'seiten' / f'{p["slug"]}.html').read_text(encoding='utf-8')
         ordner = HIER / p['slug']
