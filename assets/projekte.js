@@ -5,7 +5,16 @@
   const count = document.getElementById('repoCount');
   if (!grid || !status || !search || !count) return;
 
-  const excluded = new Set(['Taktloss.github.io']);
+  const excluded = new Set([
+    'taktloss.github.io',
+    'uetrans',
+    'itf',
+    'itf-collection',
+    'itf-recomp-ui',
+    'itf-psxrecomp',
+    'steamkeytresor',
+    'currencyconverter'
+  ]);
   let projects = [];
 
   function makeCard(repo) {
@@ -81,7 +90,7 @@
 
     projects = repos
       .filter(function (repo) {
-        return repo.fork === false && !excluded.has(repo.name);
+        return repo.fork === false && !excluded.has(repo.name.toLowerCase());
       })
       .sort(function (a, b) {
         return new Date(b.updated_at) - new Date(a.updated_at);
