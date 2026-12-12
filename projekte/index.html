@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öffentliche Projekte und Tools – Taktloss</title>
+<meta name="description" content="Öffentliche Projekte und Tools von Taktloss auf GitHub.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="../img/sps-agent.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/seite.css">
+</head>
+<body>
+<!-- Erzeugt mit bauen.py aus vorlage.html und seiten/ – hier nicht von Hand ändern -->
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href=".././"><span class="pulse">⏚</span>Taktloss</a>
+    <nav class="links">
+      <a href="../#programme">Programme</a>
+      <a href="../#demo">Ausprobieren</a>
+      <a href="../#zusammenspiel">Zusammenspiel</a>
+      <a href="../#installieren">Installieren</a>
+      <a href="/projekte/">GitHub-Projekte</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell oder dunkel umschalten">◐ System</button>
+  </div>
+</header>
+
+<main>
+<section class="repo-hero">
+  <div class="wrap">
+    <span class="eyebrow"><i></i> Open Source auf GitHub</span>
+    <h1>Öffentliche <span class="grad">Projekte &amp; Tools</span></h1>
+    <p class="lead">Eine Übersicht meiner öffentlichen Repositories – von kleinen Helfern bis zu größeren Projekten. Die Liste wird direkt von GitHub geladen und lässt Repositories aus, die GitHub als Fork markiert.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Taktloss?tab=repositories" target="_blank" rel="noopener noreferrer">Alle Repositories auf GitHub</a>
+      <a class="btn ghost" href="../">Zur SPS-Werkzeugseite</a>
+    </div>
+  </div>
+</section>
+
+<section id="projekte">
+  <div class="wrap">
+    <h2>Meine Projekte</h2>
+    <p class="sub">Öffentliche Repositories, die GitHub nicht als Fork markiert. Suche nach Name, Beschreibung oder Programmiersprache.</p>
+    <div class="repo-controls">
+      <label for="repoSearch">Projekte durchsuchen</label>
+      <input id="repoSearch" type="search" placeholder="z. B. Linux, C#, Übersetzung …" autocomplete="off">
+      <span id="repoCount" class="filter-n" aria-live="polite"></span>
+    </div>
+    <p id="repoStatus" class="repo-status" role="status" aria-live="polite">Öffentliche Projekte werden von GitHub geladen …</p>
+    <div id="repoGrid" class="repo-grid"></div>
+    <p class="repo-fallback">Die Liste lädt nicht? <a href="https://github.com/Taktloss?tab=repositories" target="_blank" rel="noopener noreferrer">Alle Repositories direkt auf GitHub ansehen</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 Taktloss · <a href="https://github.com/Taktloss" rel="noopener">github.com/Taktloss</a></span>
+      <span>Die SPS-Werkzeugseiten laden keine externen Inhalte. Die Projektübersicht ruft öffentliche Repository-Daten von GitHub ab. Keine Cookies.</span>
+    </div>
+    <div>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Farben: Catppuccin (MIT-Lizenz). Die Website setzt keine Cookies.</div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Bildbetrachter">
+  <button type="button" class="lb-nav lb-prev" aria-label="Vorheriges Bild (Pfeil links)" title="Vorheriges Bild (←)">‹</button>
+  <img alt=""><p></p>
+  <button type="button" class="lb-nav lb-next" aria-label="Nächstes Bild (Pfeil rechts)" title="Nächstes Bild (→)">›</button>
+  <button type="button" class="lb-close" aria-label="Schließen (Esc)" title="Schließen (Esc)">✕</button>
+</dialog>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<script src="../assets/seite.js"></script>
+<script src="../assets/projekte.js"></script>
+</body>
+</html>
