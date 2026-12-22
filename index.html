@@ -8,6 +8,7 @@
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="img/sps-agent.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/seite.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('startet');</script>
 </head>
 <body>
 <!-- Erzeugt mit bauen.py aus vorlage.html und seiten/ – hier nicht von Hand ändern -->
@@ -52,6 +53,20 @@
     </div>
   </div>
 </section>
+
+<div class="band" aria-hidden="true">
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <defs>
+      <pattern id="rollen" width="40" height="120" patternUnits="userSpaceOnUse">
+        <g class="rolle"><circle cx="20" cy="80" r="13"/><path d="M20 70v20M10 80h20"/></g>
+      </pattern>
+    </defs>
+    <g class="ls"><path class="mast" d="M600 26v68"/><circle class="lampe" cx="600" cy="20" r="7"/><text class="ls-text" x="616" y="25">Lichtschranke: frei</text></g>
+    <g class="paket" transform="translate(420 0)"><rect y="23" width="64" height="44" rx="4"/><path d="M32 23v44"/></g>
+    <rect width="1200" height="120" fill="url(#rollen)"/>
+    <rect class="wange" y="88" width="1200" height="12"/>
+  </svg>
+</div>
 
 <section id="programme">
   <div class="wrap">
@@ -287,7 +302,7 @@
       <span>© 2026 Taktloss · <a href="https://github.com/Taktloss" rel="noopener">github.com/Taktloss</a></span>
       <span>Die SPS-Werkzeugseiten laden keine externen Inhalte. Die Projektübersicht ruft öffentliche Repository-Daten von GitHub ab. Keine Cookies.</span>
     </div>
-    <div>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Farben: Catppuccin (MIT-Lizenz). Die Website setzt keine Cookies.</div>
+    <div>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Farben: Catppuccin (MIT-Lizenz). Animationen: <a href="assets/anime-LICENSE.md">anime.js (MIT-Lizenz)</a>. Die Website setzt keine Cookies.</div>
   </div>
 </footer>
 
@@ -300,5 +315,7 @@
 <div class="progress" id="progress" aria-hidden="true"></div>
 <script src="assets/seite.js"></script>
 <script src="assets/demo.js"></script>
+<script src="assets/anime.umd.min.js"></script>
+<script src="assets/bewegung.js"></script>
 </body>
 </html>

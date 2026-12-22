@@ -16,6 +16,8 @@ Die HTML-Seiten werden erzeugt – nicht `index.html` oder `<programm>/index.htm
 | `seiten/<programm>.html` | Inhalt der Programmseite unterhalb des Kopfbereichs |
 | `vorlage.html` | Rahmen aller Seiten: Kopf, Menü, Fuß, Bildbetrachter |
 | `assets/seite.css`, `assets/seite.js` | Aussehen und Verhalten aller Seiten; `assets/demo.js` nur für die Demo auf der Startseite, `assets/projekte.js` für die GitHub-Projektübersicht |
+| `assets/bewegung.js` | Animationen: Auftritt beim Laden, Rollenbahn, Telegramme im Zusammenspiel, gleitende Karten beim Filtern, Knöpfe/Logos |
+| `assets/anime.umd.min.js` | anime.js 5.1.0 (MIT, Lizenz in `assets/anime-LICENSE.md`), unverändert von npm; liegt lokal, damit nichts Externes geladen wird; nicht von Hand ändern |
 
 Danach bauen (nur Python-Standardbibliothek):
 

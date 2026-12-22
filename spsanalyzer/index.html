@@ -8,6 +8,7 @@
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="../img/spsanalyzer.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/seite.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('startet');</script>
 </head>
 <body>
 <!-- Erzeugt mit bauen.py aus vorlage.html und seiten/ – hier nicht von Hand ändern -->
@@ -153,7 +154,7 @@
       <span>© 2026 Taktloss · <a href="https://github.com/Taktloss" rel="noopener">github.com/Taktloss</a></span>
       <span>Die SPS-Werkzeugseiten laden keine externen Inhalte. Die Projektübersicht ruft öffentliche Repository-Daten von GitHub ab. Keine Cookies.</span>
     </div>
-    <div>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Farben: Catppuccin (MIT-Lizenz). Die Website setzt keine Cookies.</div>
+    <div>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Farben: Catppuccin (MIT-Lizenz). Animationen: <a href="../assets/anime-LICENSE.md">anime.js (MIT-Lizenz)</a>. Die Website setzt keine Cookies.</div>
   </div>
 </footer>
 
@@ -166,5 +167,7 @@
 <div class="progress" id="progress" aria-hidden="true"></div>
 <script src="../assets/seite.js"></script>
 
+<script src="../assets/anime.umd.min.js"></script>
+<script src="../assets/bewegung.js"></script>
 </body>
 </html>

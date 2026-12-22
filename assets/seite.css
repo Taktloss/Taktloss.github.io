@@ -371,3 +371,27 @@ td code { white-space:nowrap; }
 .repo-fallback { margin-top:26px; color:var(--subtext); font-size:14px; }
 @media (max-width:920px) { .repo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:520px) { .repo-grid { grid-template-columns:minmax(0,1fr); } .repo-controls { grid-template-columns:minmax(0,1fr); } }
+
+/* ---- Bewegung mit anime.js (assets/bewegung.js) ---- */
+/* Kopf bis zum Auftritt verstecken; läuft das Skript nicht, erscheint er nach 2 s von selbst */
+.startet :is(.hero, .phero, .repo-hero) :is(h1, .eyebrow, .crumb, .kopf > img, .kopf .tag, .lead, .cta, .stats, .grid > div > .meta, .hero-shot, .bildrahmen) { opacity:0; animation:zeigen 0s 2s forwards; }
+@keyframes zeigen { to { opacity:1; } }
+h1 .wort { display:inline-block; }
+h1 .grad.zerlegt { background:none; }
+h1 .grad.zerlegt .wort { background:linear-gradient(90deg,var(--mauve),var(--blue) 60%,var(--teal)) no-repeat; -webkit-background-clip:text; background-clip:text; }
+.band { height:120px; overflow:hidden; background:var(--mantle); border-top:1px solid var(--surface0); border-bottom:1px solid var(--surface0); }
+.band svg { display:block; width:100%; height:100%; }
+.band .rolle circle { fill:var(--surface0); stroke:var(--overlay); stroke-width:2; }
+.band .rolle path { stroke:var(--overlay); stroke-width:2; }
+.band .wange { fill:var(--surface1); }
+.band .paket rect { fill:var(--peach); }
+.band .paket path { stroke:var(--mantle); stroke-width:6; opacity:.45; }
+.band .mast { stroke:var(--surface2); stroke-width:4; }
+.band .lampe { fill:var(--green); }
+.band .belegt .lampe { fill:var(--yellow); }
+.band .ls-text { fill:var(--subtext); font-size:13px; }
+.flow.telegramm .wire { position:relative; animation:none; background:var(--surface1); }
+.flow.telegramm .wire i { position:absolute; top:-4px; left:0; width:14px; height:10px; margin-left:-7px; border-radius:3px; background:var(--mauve); opacity:0; }
+.flow.telegramm .wire i.antwort { background:var(--teal); }
+.flow .node.empfang { border-color:var(--teal); }
+.card.gleitet { transition:none; }
