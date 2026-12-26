@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOGO Studio: Windows-Programm</title>
+<meta name="description" content="Fertiger Installer für Windows, der sich selbst aktuell hält.">
+<meta name="theme-color" content="#f8c100">
+<link rel="icon" href="../kiste.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../stil.css">
+<script type="module" src="../anlage.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header>
+  <a class="marke" href=".././">Taktloss</a>
+  <nav aria-label="Hauptmenü"><a href=".././#programme">Programme</a><a href=".././#sortieren">Sortieren</a><a href=".././#lager">Lager</a><a href=".././#installieren">Installieren</a><a href="../projekte/">GitHub-Projekte</a></nav>
+</header>
+<main id="inhalt">
+<section class="kopf werkzeuge" data-marke="LOGO Studio"><div class="wrap"><h1 class="wort">LOGO Studio</h1>
+<div class="zwei"><div><p class="lead">Das Programm gibt es als fertigen Installer für Windows. Neue Versionen holt es sich selbst.</p><ul class="punkte"><li>Installer als EXE oder MSI</li><li>Aktualisiert sich selbst</li></ul><p class="wege"><a class="knopf" href="https://github.com/Taktloss/logo-studio-releases/releases/latest">Herunterladen</a></p>
+<ul class="chips"><li>Vorabversion</li><li>Windows</li></ul></div><div class="schau gross"><pre class="term"><span class="c"># Version 0.4.2</span>
+<span class="k">setup.exe</span>  Installer
+<span class="k">msi</span>        für die Verteilung</pre></div></div></div></section>
+<section><div class="wrap"><h2>
+Installieren</h2><ol class="steps"><li><b>Installer laden</b>Auf der Release-Seite die Datei mit „setup.exe“ wählen.</li>
+<li><b>Installieren</b>Doppelklicken und dem Assistenten folgen.</li>
+<li><b>Aktuell bleiben</b>Neue Versionen findet das Programm selbst.</li>
+</ol></div></section>
+<section><div class="wrap"><h2>
+Voraussetzungen</h2><dl class="fakten"><div><dt>System</dt><dd>Windows, 64 Bit</dd></div>
+<div><dt>Quellcode</dt><dd>Liegt in einem privaten Repository, öffentlich sind nur die fertigen Versionen.</dd></div></dl></div></section>
+
+
+<section data-marke="Passt dazu"><div class="wrap"><h2>Passt dazu</h2><div class="passt"><a class="sps" href="../sps-agent/"><b>SPS-Agent</b><span>KI-Assistent für TIA und Simulation</span></a><a class="sps" href="../schaltwerk/"><b>SchaltWerk</b><span>Schaltplan und Inbetriebnahme</span></a><a class="werkzeuge" href="../8bitdo-linux/"><b>8BitDo Linux</b><span>Controller einrichten</span></a></div></div></section>
+<nav class="wrap blaettern" aria-label="Weitere Programme"><a href="../8bitdo-linux/"><span>Vorheriges Programm</span>8BitDo Linux</a><a href="../sps-agent/"><span>Nächstes Programm</span>SPS-Agent</a></nav>
+</main>
+<footer><div class="wrap">
+  <p>© 2026 Taktloss, <a href="https://github.com/Taktloss">github.com/Taktloss</a>. Bewegt von <a href="https://animejs.com">anime.js</a> (<a href="../anime-LIZENZ.md">MIT-Lizenz</a>). Keine Cookies. Nur die Projektliste holt Daten von GitHub.</p>
+  <p>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Spielenamen gehören ihren Rechteinhabern; Spieldaten sind nirgends enthalten.</p>
+</div></footer>
+<div id="pult" role="group" aria-label="Steuerpult" hidden>
+  <button type="button" id="halt" aria-pressed="false" title="Hält alle Animationen an"><i aria-hidden="true"></i><span>Not-Halt</span></button>
+  <div class="zeit"><div id="marken" aria-hidden="true"></div><input type="range" id="zeit" min="0" max="1000" value="0" aria-label="Stelle auf der Seite"></div>
+  <label>Tempo <input type="range" id="tempo" min="0.2" max="3" step="0.1" value="1"><output id="tempo-wert">1×</output></label>
+</div>
+<dialog id="gross" aria-label="Bild in groß"><button type="button" data-tat="zu">Schließen</button><img alt=""><div><button type="button" data-tat="-1">Zurück</button><p></p><button type="button" data-tat="1">Weiter</button></div></dialog>
+</body>
+</html>

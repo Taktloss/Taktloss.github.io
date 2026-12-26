@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rent-A-Hero: Adventure von 1999, nativ</title>
+<meta name="description" content="Das Adventure von neo Software für Linux und Windows. Das Intro und ein Teil der Schauplätze laufen schon.">
+<meta name="theme-color" content="#f8c100">
+<link rel="icon" href="../kiste.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../stil.css">
+<script type="module" src="../anlage.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header>
+  <a class="marke" href=".././">Taktloss</a>
+  <nav aria-label="Hauptmenü"><a href=".././#programme">Programme</a><a href=".././#sortieren">Sortieren</a><a href=".././#lager">Lager</a><a href=".././#installieren">Installieren</a><a href="../projekte/">GitHub-Projekte</a></nav>
+</header>
+<main id="inhalt">
+<section class="kopf spiele" data-marke="Rent-A-Hero"><div class="wrap"><h1 class="wort">Rent-A-Hero</h1>
+<div class="zwei"><div><p class="lead">Eine quelloffene Neuimplementierung des Adventures von neo Software (1999). Ziel ist genau das Verhalten des Originals. Durchspielbar ist sie noch nicht.</p><ul class="punkte"><li>Engine mit Wegsuche, Ton, Videos und Inventar steht</li><li>Intro und erste Schauplätze portiert</li><li>Liest die Original-CDs direkt</li></ul><p class="wege"><a class="knopf" href="https://github.com/Taktloss/RentaHeroNativ/releases/latest">Herunterladen</a><a class="knopf" href="https://github.com/Taktloss/RentaHeroNativ">Quellcode</a></p>
+<ul class="chips"><li>in Arbeit</li><li>C++20</li><li>SDL3</li><li>FFmpeg</li><li>Windows · Linux</li></ul></div><div class="schau gross"><pre class="term"><span class="c"># Stand der Portierung</span>
+<span class="s">  ✓ Szenen, Figuren, Wegsuche</span>
+<span class="s">  ✓ Ton, Videos, Inventar</span>
+<span class="s">  ✓ Schauplätze 1–6, 10, 12, 31, 35, 37, 40</span>
+<span class="r">  … Spielstände laden</span></pre></div></div></div></section>
+<section><div class="wrap"><h2>
+Was schon geht</h2><div class="panes"><div class="pane"><h3>Die Engine</h3><p>Szenen, Ebenen, Figuren, Wegsuche, Ton, Inventar und Hilfe stehen.</p></div>
+<div class="pane"><h3>Die Videos</h3><p>Auch die alten Indeo-5-Videos mit Transparenz laufen.</p></div>
+<div class="pane"><h3>Die Schauplätze</h3><p>Das Intro und die Schauplätze 1 bis 6, 10, 12, 31, 35, 37 und 40.</p></div></div></div></section>
+<section><div class="wrap"><h2>
+Was noch fehlt</h2><dl class="fakten"><div><dt>Schauplätze</dt><dd>Wege zu fehlenden Orten enden mit „nicht verfügbar“.</dd></div>
+<div><dt>Spielstände</dt><dd>Können noch nicht geladen werden.</dd></div></dl></div></section>
+<section><div class="wrap"><h2>
+Voraussetzungen</h2><dl class="fakten"><div><dt>Spieldaten</dt><dd>Nicht enthalten. Du brauchst die beiden Original-CDs oder ihre Abbilder.</dd></div>
+<div><dt>System</dt><dd>Linux oder Windows auf x86_64.</dd></div></dl></div></section>
+
+
+<section data-marke="Passt dazu"><div class="wrap"><h2>Passt dazu</h2><div class="passt"><a class="spiele" href="../hoehlenwelt-saga/"><b>Höhlenwelt-Saga</b><span>Adventure von 1994, nativ</span></a><a class="spiele" href="../bifi-2/"><b>Bi-Fi 2</b><span>Werbe-Adventure von 1994</span></a><a class="spiele" href="../adventure-books/"><b>Adventure Books</b><span>Spielbuch in 3D</span></a></div></div></section>
+<nav class="wrap blaettern" aria-label="Weitere Programme"><a href="../bifi-2/"><span>Vorheriges Programm</span>Bi-Fi 2</a><a href="../blackwell-deutsch/"><span>Nächstes Programm</span>Blackwell &amp; Co.</a></nav>
+</main>
+<footer><div class="wrap">
+  <p>© 2026 Taktloss, <a href="https://github.com/Taktloss">github.com/Taktloss</a>. Bewegt von <a href="https://animejs.com">anime.js</a> (<a href="../anime-LIZENZ.md">MIT-Lizenz</a>). Keine Cookies. Nur die Projektliste holt Daten von GitHub.</p>
+  <p>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Spielenamen gehören ihren Rechteinhabern; Spieldaten sind nirgends enthalten.</p>
+</div></footer>
+<div id="pult" role="group" aria-label="Steuerpult" hidden>
+  <button type="button" id="halt" aria-pressed="false" title="Hält alle Animationen an"><i aria-hidden="true"></i><span>Not-Halt</span></button>
+  <div class="zeit"><div id="marken" aria-hidden="true"></div><input type="range" id="zeit" min="0" max="1000" value="0" aria-label="Stelle auf der Seite"></div>
+  <label>Tempo <input type="range" id="tempo" min="0.2" max="3" step="0.1" value="1"><output id="tempo-wert">1×</output></label>
+</div>
+<dialog id="gross" aria-label="Bild in groß"><button type="button" data-tat="zu">Schließen</button><img alt=""><div><button type="button" data-tat="-1">Zurück</button><p></p><button type="button" data-tat="1">Weiter</button></div></dialog>
+</body>
+</html>

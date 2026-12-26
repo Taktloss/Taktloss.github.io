@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Höhlenwelt-Saga: Adventure von 1994, nativ</title>
+<meta name="description" content="Das deutsche Adventure von 1994 als echtes Programm für heutige Rechner, ohne DOSBox und vom Intro bis zum Ende spielbar.">
+<meta name="theme-color" content="#f8c100">
+<link rel="icon" href="../kiste.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../stil.css">
+<script type="module" src="../anlage.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header>
+  <a class="marke" href=".././">Taktloss</a>
+  <nav aria-label="Hauptmenü"><a href=".././#programme">Programme</a><a href=".././#sortieren">Sortieren</a><a href=".././#lager">Lager</a><a href=".././#installieren">Installieren</a><a href="../projekte/">GitHub-Projekte</a></nav>
+</header>
+<main id="inhalt">
+<section class="kopf spiele" data-marke="Höhlenwelt-Saga"><div class="wrap"><h1 class="wort">Höhlenwelt-Saga</h1>
+<div class="zwei"><div><p class="lead">„Der leuchtende Kristall“ von Software 2000 läuft ohne DOSBox auf Windows, Linux und macOS. Der ganze Spielcode ist in C++ neu geschrieben und wurde dabei automatisch gegen das Original geprüft.</p><ul class="punkte"><li>810 Funktionen neu geschrieben</li><li>Spielstände mit der DOS-Version austauschbar</li><li>CD-Musik, Erzähler und Bildfilter</li></ul><p class="wege"><a class="knopf" href="https://github.com/Taktloss/hoehlenwelt-native/releases/latest">Herunterladen</a><a class="knopf" href="https://github.com/Taktloss/hoehlenwelt-native">Quellcode</a></p>
+<ul class="chips"><li>spielbar</li><li>C++</li><li>SDL2</li><li>Windows · Linux · macOS</li></ul></div><div class="schau gross"><button type="button" data-cap="Ein Raum in der Höhlenwelt-Saga"><img src="../img/hw-raumschiff.webp" alt="Ein Raum in der Höhlenwelt-Saga" loading="lazy"></button></div></div></div></section>
+<section><div class="wrap"><h2>
+Was dich erwartet</h2><div class="panes"><div class="pane"><h3>Das ganze Spiel</h3><p>Alle Räume, Dialoge, Zwischensequenzen, die CD-Musik und der Erzähler.</p></div>
+<div class="pane"><h3>Startmenü im Stil des Spiels</h3><p>CD-Abbild wählen, Fenstergröße und Bildfilter einstellen, losspielen. Im Spiel öffnet F10 dieselben Einstellungen.</p></div>
+<div class="pane"><h3>Moderne Darstellung</h3><p>Bis zu vierfache Größe, Vollbild und Bildfilter von scharf bis Röhrenmonitor. Alles lässt sich abschalten.</p></div>
+<div class="pane"><h3>Ton wie auf der CD</h3><p>CD-Musik, Erzähler und Sound-Blaster-Effekte. Ohne CD-Tonspuren spielt die AdLib-Fassung.</p></div></div></div></section>
+<section><div class="wrap"><h2>
+Bilder</h2><div class="gallery"><button data-cap="Startmenü"><img src="../img/hw-startmenue.webp" alt="Startmenü" loading="lazy"></button><button data-cap="Ein Raum im Spiel"><img src="../img/hw-raumschiff.webp" alt="Ein Raum im Spiel" loading="lazy"></button><button data-cap="Ein Dialog"><img src="../img/hw-gericht.webp" alt="Ein Dialog" loading="lazy"></button></div></div></section>
+<section><div class="wrap"><h2>
+So startest du</h2><ol class="steps"><li><b>Paket laden</b>Für Windows oder Linux herunterladen und entpacken. Für macOS baust du es selbst.</li>
+<li><b>CD-Abbild wählen</b>HW.CUE auf das Programm ziehen oder im Startmenü auswählen.</li>
+<li><b>Spielen</b>Beim ersten Start werden rund 63 MB Spieldateien entpackt. Danach merkt sich das Programm alles.</li>
+</ol></div></section>
+<section><div class="wrap"><h2>
+Voraussetzungen</h2><dl class="fakten"><div><dt>Spieldaten</dt><dd>Nicht enthalten. Du brauchst die Original-CD oder ein Abbild davon, am besten HW.CUE und HW.BIN.</dd></div>
+<div><dt>Linux</dt><dd>Läuft ab Ubuntu 22.04 (glibc 2.35).</dd></div></dl></div></section>
+
+
+<section data-marke="Passt dazu"><div class="wrap"><h2>Passt dazu</h2><div class="passt"><a class="spiele" href="../bifi-2/"><b>Bi-Fi 2</b><span>Werbe-Adventure von 1994</span></a><a class="spiele" href="../rent-a-hero/"><b>Rent-A-Hero</b><span>Adventure von 1999, nativ</span></a><a class="deutsch" href="../blackwell-deutsch/"><b>Blackwell &amp; Co.</b><span>Wadjet-Eye-Adventures auf Deutsch</span></a></div></div></section>
+<nav class="wrap blaettern" aria-label="Weitere Programme"><a href="../schnittstellen/"><span>Vorheriges Programm</span>Offene Schnittstellen</a><a href="../adventure-books/"><span>Nächstes Programm</span>Adventure Books</a></nav>
+</main>
+<footer><div class="wrap">
+  <p>© 2026 Taktloss, <a href="https://github.com/Taktloss">github.com/Taktloss</a>. Bewegt von <a href="https://animejs.com">anime.js</a> (<a href="../anime-LIZENZ.md">MIT-Lizenz</a>). Keine Cookies. Nur die Projektliste holt Daten von GitHub.</p>
+  <p>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Spielenamen gehören ihren Rechteinhabern; Spieldaten sind nirgends enthalten.</p>
+</div></footer>
+<div id="pult" role="group" aria-label="Steuerpult" hidden>
+  <button type="button" id="halt" aria-pressed="false" title="Hält alle Animationen an"><i aria-hidden="true"></i><span>Not-Halt</span></button>
+  <div class="zeit"><div id="marken" aria-hidden="true"></div><input type="range" id="zeit" min="0" max="1000" value="0" aria-label="Stelle auf der Seite"></div>
+  <label>Tempo <input type="range" id="tempo" min="0.2" max="3" step="0.1" value="1"><output id="tempo-wert">1×</output></label>
+</div>
+<dialog id="gross" aria-label="Bild in groß"><button type="button" data-tat="zu">Schließen</button><img alt=""><div><button type="button" data-tat="-1">Zurück</button><p></p><button type="button" data-tat="1">Weiter</button></div></dialog>
+</body>
+</html>

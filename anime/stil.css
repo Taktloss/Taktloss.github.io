@@ -1,0 +1,135 @@
+@font-face { font-family:"Barlow Condensed"; font-weight:700; src:url(schrift/barlow-condensed-latin-700-normal.woff2) format("woff2"); font-display:swap }
+@font-face { font-family:"Barlow Condensed"; font-weight:800; src:url(schrift/barlow-condensed-latin-800-normal.woff2) format("woff2"); font-display:swap }
+@font-face { font-family:Barlow; font-weight:400; src:url(schrift/barlow-latin-400-normal.woff2) format("woff2"); font-display:swap }
+@font-face { font-family:Barlow; font-weight:600; src:url(schrift/barlow-latin-600-normal.woff2) format("woff2"); font-display:swap }
+:root { --gelb:#f8c100; --dunkel:#23282b; --grau:#e4e8e9; --weiss:#fff; --blau:#005b8c; --rot:#c1121c; --gruen:#1e6b45; --leise:#4d565a; --schmal:"Barlow Condensed",Impact,sans-serif; --pult:4.6rem }
+* { box-sizing:border-box; margin:0 }
+html { scroll-behavior:smooth; background:var(--dunkel); scroll-padding-top:3.4rem }
+body { font:400 1.125rem/1.55 Barlow,system-ui,sans-serif; color:var(--dunkel); background:var(--grau); padding-bottom:var(--pult); overflow-wrap:break-word }
+a { color:inherit; text-underline-offset:.18em }
+img { display:block; max-width:100% }
+button,input,output { font:inherit; color:inherit }
+[hidden] { display:none!important }
+:focus-visible { outline:3px solid var(--blau); outline-offset:3px }
+.wrap { width:min(80rem,100% - 3rem); margin-inline:auto }
+.sprung { position:absolute; left:-99rem; z-index:9; background:var(--weiss); padding:.6rem 1rem } .sprung:focus { left:1rem; top:1rem }
+h1,h2,h3 { font-family:var(--schmal); font-weight:800; line-height:.98; letter-spacing:-.01em; text-wrap:balance }
+h2 { font-size:clamp(2.8rem,6.5vw,5.2rem) } h3 { font-size:1.75rem; font-weight:700 }
+main>section { padding:6.5rem 0 }
+main>section:nth-of-type(even) { background:var(--weiss) }
+.sub { max-width:42rem; margin-top:1rem; font-size:1.25rem } .note { max-width:44rem; margin-top:1.4rem; color:var(--leise) }
+.lead { font-size:clamp(1.25rem,1.9vw,1.6rem); line-height:1.4; max-width:36rem }
+.wege { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.8rem }
+.knopf { display:inline-block; background:var(--dunkel); color:var(--weiss); font-weight:600; padding:.75rem 1.4rem; text-decoration:none; border:2px solid var(--dunkel) } .knopf:hover { background:var(--weiss); color:var(--dunkel) }
+
+header { position:fixed; inset:0 0 auto; z-index:5; display:flex; align-items:center; gap:2rem; padding:.7rem 1.5rem; background:var(--dunkel); color:var(--weiss) }
+.marke { font:800 1.6rem/1 var(--schmal); color:var(--gelb); text-decoration:none }
+header nav { margin-left:auto; display:flex; flex-wrap:wrap; gap:0 1.6rem } header nav a { text-decoration:none; padding:.2rem 0 } header nav a:hover { text-decoration:underline }
+
+/* Die Farben der Gruppen: Gruppenfarbe, dunklere Seite, helle Oberseite */
+.spiele { --g:var(--blau); --gd:#003f63; --gh:#3f8db8; --gt:#fff } .deutsch { --g:var(--rot); --gd:#850b12; --gh:#df5a5f; --gt:#fff }
+.werkzeuge { --g:#f4f5f5; --gd:#b3babd; --gh:#fff; --gt:var(--dunkel) } .sps { --g:var(--gruen); --gd:#114a2e; --gh:#57a07b; --gt:#fff }
+
+/* Bühne */
+main>#buehne { padding:0; height:320vh; background:var(--gelb) }
+.fest { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden }
+.titel { position:absolute; z-index:2; left:max(1.5rem,(100% - 80rem)/2); top:5.6rem; width:min(40rem,100% - 3rem); pointer-events:none } .titel a { pointer-events:auto }
+.titel h1 { font-size:clamp(5.5rem,17vw,15.5rem); line-height:.78; letter-spacing:-.025em; margin:0 0 1.8rem -.04em; white-space:nowrap }
+.titel .lead { max-width:27rem }
+.palette { position:absolute; inset:3.2rem 0 var(--pult); width:100%; height:calc(100% - 3.2rem - var(--pult)); overflow:visible }
+@media (min-width:62.01rem) { #stapel { transform:translate(250px,70px) } }
+.palette polygon { stroke:var(--dunkel); stroke-width:2; stroke-linejoin:round }
+.oben { fill:var(--gh) } .links { fill:var(--g) } .rechts { fill:var(--gd) } .band { fill:var(--gelb); stroke-width:1!important } .palette .zettel { fill:var(--weiss); stroke-width:1 }
+.palette text { font:700 21px var(--schmal); fill:var(--dunkel) }
+.kiste { cursor:pointer } .kiste:hover .zettel { fill:var(--gelb) }
+.bett { fill:#3a4246 } .holm { fill:var(--dunkel) } .bein { fill:var(--dunkel) } .rollen line { stroke:#aab3b6; stroke-width:12; stroke-linecap:round }
+.legende { position:absolute; right:1.5rem; top:4.6rem; z-index:3; list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:.3rem 1.2rem; font-weight:600 } .legende li::before { content:""; display:inline-block; width:.85em; height:.85em; margin-right:.45em; background:var(--g); border:2px solid var(--dunkel); vertical-align:-.08em }
+
+/* Versandetiketten */
+.filter { display:flex; flex-wrap:wrap; gap:.6rem; margin:1.8rem 0 }
+.filter button,dialog button { min-height:2.9rem; padding:.4rem 1.2rem; background:none; border:2px solid var(--dunkel); font-weight:600; cursor:pointer } .filter button:hover { background:var(--weiss) } .filter [aria-pressed=true],.filter [aria-pressed=true]:hover { background:var(--dunkel); color:var(--weiss) }
+.karten { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:1.4rem; align-items:stretch }
+.karte { grid-column:span 4; display:flex; flex-direction:column; background:var(--weiss); text-decoration:none; border-top:.9rem solid var(--g); position:relative }
+.karte.werkzeuge { --g:#8b969a }
+.karte:nth-child(9n+1),.karte:nth-child(9n+5) { grid-column:span 8 } .karten.gefiltert .karte { grid-column:span 4 }
+.schau { background:var(--dunkel); height:15rem; overflow:hidden; flex:none } .schau img { width:100%; height:100%; object-fit:cover }
+.term { font:400 .9rem/1.6 ui-monospace,"Adwaita Mono",Consolas,monospace; background:var(--dunkel); color:#dfe5e6; padding:1.3rem; overflow:auto; white-space:pre-wrap } .term .k { color:var(--gelb) } .term .s { color:#8fd6ae } .term .r { color:#ff9d9f } .term .c { color:#a9b4b8 }
+.karte .zettel { display:flex; flex-direction:column; flex:1; padding:1.2rem 1.4rem 1.3rem } .karte h3 { font-size:2.2rem } .karte p { margin-top:.6rem } .karte .stand { font-weight:600; margin-bottom:1rem }
+.code { width:100%; height:2.6rem; margin-top:auto; fill:var(--dunkel); display:block; overflow:visible }
+.strahl { position:absolute; left:.7rem; right:.7rem; bottom:.9rem; height:3px; background:var(--rot); opacity:0; pointer-events:none }
+
+/* Sortieranlage */
+main>#programme { background:var(--grau) }
+main>#sortieren { background:var(--dunkel); color:var(--weiss) }
+.anlage { position:relative; margin-top:.6rem; height:29rem; touch-action:pan-y }
+.strecke { position:absolute; inset:2.4rem 0 auto; height:9.5rem; background:repeating-linear-gradient(90deg,#8d989c 0 12px,#3a4246 12px 27px); border-block:.8rem solid #11151700; box-shadow:0 .8rem 0 var(--gelb),0 -.8rem 0 var(--gelb) }
+#paketplatz { position:absolute; z-index:2; left:50%; top:2.9rem; width:15rem; margin-left:-7.5rem }
+.paket { height:8.5rem; background:#c99a5b; color:var(--dunkel); border:3px solid var(--dunkel); padding:.8rem; cursor:grab; display:grid; box-shadow:inset 0 1.1rem 0 #b28447; touch-action:none; user-select:none } .paket b { align-self:end; background:var(--weiss); font:700 1.6rem/1 var(--schmal); padding:.5rem .6rem }
+.rutschen { position:absolute; inset:auto 0 0; display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem }
+.rutschen button { height:9.5rem; border:0; background:linear-gradient(var(--gd),var(--g) 60%); color:var(--gt); font:700 2rem/1 var(--schmal); cursor:pointer; clip-path:polygon(0 0,100% 0,92% 100%,8% 100%) } .rutschen button:hover,.rutschen .ueber { background:var(--gh) } .rutschen button:focus-visible { outline-offset:-8px; outline-color:var(--gelb) }
+.leise { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+#ansage { margin-top:1.4rem; font-size:1.35rem; min-height:2.1em } .zaehler { margin-top:1rem; color:#c3cbce } .zaehler b { color:var(--gelb); font-size:1.4em; font-family:var(--schmal) }
+
+/* Lager */
+.regal { position:relative; display:grid; grid-template-columns:repeat(11,minmax(0,1fr)); grid-template-rows:repeat(5,4.4rem); gap:5px; margin-top:2.4rem; border-bottom:.8rem solid var(--dunkel) }
+.regal>button,.regal .platz { border:0; border-bottom:5px solid var(--blau); background:var(--grau); padding:0; position:relative; cursor:pointer } .regal>button:hover { background:#cfd6d8 } .regal>button.dran { background:var(--gelb) }
+.platz { display:grid; place-items:center; font-weight:600; border-color:var(--rot)!important; cursor:default!important }
+.box { position:absolute; inset:18% 14% 0; background:#c99a5b; border:2px solid var(--dunkel); box-shadow:inset 0 .55rem 0 #b28447 }
+.kran { position:absolute; z-index:2; inset:0 auto 0 0; width:calc((100% - 50px)/11); pointer-events:none } .kran::before { content:""; position:absolute; inset:-.8rem auto 0 calc(50% - 5px); width:10px; background:var(--rot) }
+.gabel { position:absolute; inset:auto -2px 0; height:4.4rem; border:4px solid var(--rot); border-top-width:7px }
+#meldung { margin-top:1.2rem; font-weight:600; font-size:1.2rem }
+
+/* Zusammenspiel und Unterseiten */
+main>#zusammenspiel { background:var(--gelb) }
+.flow { display:flex; align-items:stretch; margin-top:2.4rem } .node { flex:1; background:var(--weiss); padding:1.3rem; text-decoration:none; display:block; border:2px solid var(--dunkel) } .node b { display:block; font:700 1.7rem/1.05 var(--schmal) } .node.main { background:var(--dunkel); color:var(--weiss) } a.node:hover b { text-decoration:underline }
+.arrow { position:relative; flex:0 0 9rem; text-align:center; align-self:center; font-weight:600; font-size:.95rem; padding-top:1rem } .arrow>b { display:none } .wire { position:absolute; left:0; right:0; top:0; height:4px; background:var(--dunkel) } .wire i { position:absolute; left:0; top:-8px; width:28px; height:20px; background:#c99a5b; border:2px solid var(--dunkel) }
+.flow-under { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:1.4rem }
+.steps { list-style:none; padding:0; counter-reset:s; display:grid; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr)); gap:2.4rem; margin-top:2.2rem } .steps li { counter-increment:s } .steps li::before { content:counter(s); display:block; font:800 5rem/.9 var(--schmal); color:var(--blau) } .steps b { display:block; font:700 1.6rem/1.1 var(--schmal); margin:.5rem 0 }
+.kopf { background:var(--g)!important; color:var(--gt); padding-top:8rem!important } .kopf.werkzeuge { --g:var(--gelb) }
+.wort { font-size:clamp(3.6rem,11.5vw,10.5rem); line-height:.86; letter-spacing:-.02em; cursor:default } .wort span { will-change:transform }
+.zwei { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:3.5rem; margin-top:3rem; align-items:start }
+.punkte { margin-top:1.4rem; padding-left:1.2rem } .chips { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:.3rem 1.3rem; margin-top:1.6rem; font-weight:600 }
+.schau.gross { height:auto; background:none; overflow:visible } .schau.gross button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in } .schau.gross img { height:auto; border:.7rem solid var(--weiss) }
+.kopf .knopf { border-color:var(--weiss) }
+.panes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(21rem,100%),1fr)); gap:2.6rem 3rem; margin-top:2.4rem } .pane { border-top:5px solid var(--dunkel); padding-top:1rem; min-width:0 } .pane p,.pane ul,.pane pre,.pane .tabelle { margin-top:.7rem } .pane ul { padding-left:1.2rem }
+.gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(19rem,100%),1fr)); gap:1.2rem; margin-top:2.2rem } .gallery button { padding:0; border:0; background:none; cursor:zoom-in; overflow:hidden } .gallery .wide { grid-column:span 2 } .gallery img { width:100%; height:100%; aspect-ratio:16/10; object-fit:cover }
+.fakten { margin-top:2rem } .fakten>div { display:grid; grid-template-columns:14rem 1fr; gap:1rem; padding:.9rem 0; border-top:2px solid var(--dunkel) } dt { font-weight:600 }
+.tabelle { overflow-x:auto } table { border-collapse:collapse; width:100% } th,td { text-align:left; padding:.45rem 1rem .45rem 0; border-bottom:1px solid #aab3b6; vertical-align:top }
+code { font-family:ui-monospace,"Adwaita Mono",Consolas,monospace; font-size:.92em }
+.passt { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr)); gap:1rem; margin-top:2rem } .passt a { background:var(--g); color:var(--gt); padding:1.3rem; text-decoration:none } .passt a.werkzeuge { border:2px solid var(--dunkel) } .passt b { display:block; font:700 1.8rem/1 var(--schmal) } .passt a:hover b { text-decoration:underline }
+.blaettern { display:flex; justify-content:space-between; gap:2rem; padding:2.4rem 0 } .blaettern a { font:700 1.7rem/1.1 var(--schmal) } .blaettern a:last-child { text-align:right } .blaettern span { display:block; font:400 1rem/1.4 Barlow,sans-serif }
+.liste { padding-top:8rem!important } .liste .lead { margin-top:2rem } .suche { display:grid; gap:.3rem; max-width:26rem; margin:2rem 0 1rem; font-weight:600 } .suche input { padding:.75rem 1rem; border:2px solid var(--dunkel); background:var(--weiss) }
+.projekte { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(20rem,100%),1fr)); gap:1.2rem; margin:1.4rem 0 2rem } .projekte article { background:var(--weiss); padding:1.3rem; border-top:.6rem solid var(--gelb) } .projekte h2 { font-size:1.7rem; font-weight:700 } .projekte .stand { color:var(--leise) }
+footer { background:var(--dunkel); color:#c3cbce; padding:3rem 0; font-size:1rem } footer p { max-width:60rem } footer p+p { margin-top:.8rem }
+
+/* Steuerpult */
+#pult { position:fixed; z-index:6; inset:auto 0 0; height:var(--pult); display:flex; align-items:center; gap:1.6rem; padding:0 1.5rem; background:var(--dunkel); color:var(--weiss); border-top:3px solid var(--gelb) }
+#halt { display:flex; align-items:center; gap:.7rem; background:none; border:0; padding:0; font-weight:600; cursor:pointer; white-space:nowrap } #halt i { width:3.1rem; height:3.1rem; background:var(--gelb); display:grid; place-items:center } #halt i::before { content:""; width:2.3rem; height:2.3rem; border-radius:50%; background:radial-gradient(circle at 40% 32%,#ff6a6a,#d0141f 55%,#8d0d15); box-shadow:0 4px 0 #5e080d; translate:0 -2px } #halt[aria-pressed=true] i::before { box-shadow:0 0 0 3px #5e080d; translate:none; scale:.9 }
+#halt span { min-width:5.6rem; text-align:left }
+.zeit { position:relative; flex:1; height:100%; } #zeit { position:absolute; inset:0; width:100%; height:100%; margin:0; appearance:none; background:none; cursor:ew-resize }
+#zeit::-webkit-slider-thumb { appearance:none; width:4px; height:4.4rem; background:var(--rot); box-shadow:0 0 0 1px var(--dunkel); clip-path:none } #zeit::-moz-range-thumb { width:4px; height:4.4rem; border:0; border-radius:0; background:var(--rot) }
+#marken { position:absolute; inset:0 2px; background:repeating-linear-gradient(90deg,#68747a 0 1px,transparent 1px 2%) 0 100%/100% .7rem no-repeat; overflow:hidden } #marken span { width:var(--b); position:absolute; top:.75rem; padding-left:.5rem; border-left:2px solid var(--gelb); height:2.2rem; font-size:.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#c3cbce } #marken .hier { color:var(--weiss); font-weight:600; width:auto; z-index:1; background:var(--dunkel); padding-right:.6rem; margin-left:0; } #marken .rand { left:auto!important; right:0; border-left:0; border-right:2px solid var(--gelb) }
+#pult label { display:flex; align-items:center; gap:.7rem } #tempo { accent-color:var(--gelb); width:7rem } #tempo-wert { min-width:2.4rem }
+
+dialog { margin:auto; width:min(76rem,96vw); max-height:94vh; border:0; padding:1rem; background:var(--weiss); color:var(--dunkel) } dialog::backdrop { background:#23282be6 } dialog img { margin:1rem auto; max-height:72vh } dialog div { display:flex; justify-content:space-between; align-items:center; gap:1rem } dialog p { text-align:center }
+
+/* Seitenwechsel: ein Rolltor */
+@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto } ::view-transition-old(root) { animation:tor .5s cubic-bezier(.6,0,.3,1) both; z-index:1 } ::view-transition-new(root) { animation:none; z-index:0 } }
+@keyframes tor { to { transform:translateY(-100%) } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } main>#buehne { height:auto } .fest { position:relative } }
+
+@media (max-width:62rem) {
+  .wrap { width:calc(100% - 2rem) } main>section { padding:4.5rem 0 }
+  header { padding:.6rem 1rem; gap:1rem } header nav { gap:1.1rem; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; white-space:nowrap }
+  .titel { left:1rem; top:4.4rem; width:calc(100% - 2rem) } .titel h1 { font-size:clamp(5rem,27vw,12rem); margin-bottom:1rem } .titel .lead { font-size:1.15rem }
+  .palette { top:auto; height:62%; } .legende { background:var(--gelb); top:auto; bottom:calc(var(--pult) + .7rem); right:1rem; left:1rem; font-size:.95rem }
+  .karte,.karte:nth-child(n),.karten.gefiltert .karte { grid-column:span 6 }
+  .zwei { grid-template-columns:minmax(0,1fr); gap:2rem } .flow { flex-direction:column } .arrow { flex:none; height:4.6rem; width:100%; padding:1.4rem 0 0 1rem } .wire { left:50%; right:auto; width:4px; height:100%; } .wire i { left:-12px; top:0 } .arrow { text-align:left; padding-left:calc(50% + 2rem) } .flow-under { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #pult { gap:1rem; padding:0 1rem } #pult label { display:none } #marken span:not(.hier) { color:transparent } 
+  .rutschen { gap:.5rem } .rutschen button { font-size:1.3rem; height:8rem }
+}
+@media (max-width:40rem) {
+  .karte,.karte:nth-child(n),.karten.gefiltert .karte { grid-column:1/-1 } .gallery .wide { grid-column:auto } .fakten>div { grid-template-columns:1fr; gap:.2rem } .flow-under { grid-template-columns:minmax(0,1fr) }
+  .regal { grid-template-rows:repeat(5,3.4rem); gap:2px } .kran { width:calc((100% - 20px)/11) } .gabel { height:3.4rem; border-width:3px } .platz { font-size:.8rem }
+  .rutschen { grid-template-columns:repeat(2,1fr) } .rutschen button { height:5.2rem } .anlage { height:22.5rem } .strecke { top:.8rem; height:7.6rem } #paketplatz { top:1.4rem } .paket { height:6.4rem } main>#sortieren { padding-top:3.5rem } #halt span { display:none }
+}

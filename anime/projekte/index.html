@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alle GitHub-Projekte von Taktloss</title>
+<meta name="description" content="Alle öffentlichen Projekte von Taktloss, direkt von GitHub geladen.">
+<meta name="theme-color" content="#f8c100">
+<link rel="icon" href="../kiste.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../stil.css">
+<script type="module" src="../anlage.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header>
+  <a class="marke" href=".././">Taktloss</a>
+  <nav aria-label="Hauptmenü"><a href=".././#programme">Programme</a><a href=".././#sortieren">Sortieren</a><a href=".././#lager">Lager</a><a href=".././#installieren">Installieren</a><a href="../projekte/">GitHub-Projekte</a></nav>
+</header>
+<main id="inhalt">
+<section class="liste" data-marke="Projekte"><div class="wrap"><h1 class="wort">GitHub-Projekte</h1>
+<p class="lead">Meine öffentlichen Projekte, von kleinen Helfern bis zu ganzen Spielen. Die Liste kommt direkt von GitHub und lässt Forks aus.</p>
+<p class="suche"><label for="suche">Projekte durchsuchen</label><input id="suche" type="search" placeholder="Linux, C#, Übersetzung" autocomplete="off"></p>
+<p id="stand" role="status">Projekte werden geladen</p>
+<div id="projekte" class="projekte"></div>
+<p><a href="https://github.com/Taktloss?tab=repositories">Alle Repositories auf GitHub</a></p>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+  <p>© 2026 Taktloss, <a href="https://github.com/Taktloss">github.com/Taktloss</a>. Bewegt von <a href="https://animejs.com">anime.js</a> (<a href="../anime-LIZENZ.md">MIT-Lizenz</a>). Keine Cookies. Nur die Projektliste holt Daten von GitHub.</p>
+  <p>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Spielenamen gehören ihren Rechteinhabern; Spieldaten sind nirgends enthalten.</p>
+</div></footer>
+<div id="pult" role="group" aria-label="Steuerpult" hidden>
+  <button type="button" id="halt" aria-pressed="false" title="Hält alle Animationen an"><i aria-hidden="true"></i><span>Not-Halt</span></button>
+  <div class="zeit"><div id="marken" aria-hidden="true"></div><input type="range" id="zeit" min="0" max="1000" value="0" aria-label="Stelle auf der Seite"></div>
+  <label>Tempo <input type="range" id="tempo" min="0.2" max="3" step="0.1" value="1"><output id="tempo-wert">1×</output></label>
+</div>
+<dialog id="gross" aria-label="Bild in groß"><button type="button" data-tat="zu">Schließen</button><img alt=""><div><button type="button" data-tat="-1">Zurück</button><p></p><button type="button" data-tat="1">Weiter</button></div></dialog>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bi-Fi 2: Werbe-Adventure von 1994</title>
+<meta name="description" content="„Action in Hollywood“, das Werbe-Adventure von 1994, neu geschrieben und von Anfang bis Ende spielbar.">
+<meta name="theme-color" content="#f8c100">
+<link rel="icon" href="../kiste.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../stil.css">
+<script type="module" src="../anlage.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header>
+  <a class="marke" href=".././">Taktloss</a>
+  <nav aria-label="Hauptmenü"><a href=".././#programme">Programme</a><a href=".././#sortieren">Sortieren</a><a href=".././#lager">Lager</a><a href=".././#installieren">Installieren</a><a href="../projekte/">GitHub-Projekte</a></nav>
+</header>
+<main id="inhalt">
+<section class="kopf spiele" data-marke="Bi-Fi 2"><div class="wrap"><h1 class="wort">Bi-Fi 2</h1>
+<div class="zwei"><div><p class="lead">Das DOS-Adventure „Action in Hollywood“ ist in C++ neu geschrieben. Ein komplettes Durchspiel wurde Bild für Bild mit dem Original verglichen.</p><ul class="punkte"><li>Von Anfang bis Ende spielbar</li><li>931.044 Bilder mit dem Original verglichen</li><li>Ton über eine nachgebildete Sound-Blaster-Karte</li></ul><p class="wege"><a class="knopf" href="https://github.com/Taktloss/bifi2/releases/latest">Herunterladen</a><a class="knopf" href="https://github.com/Taktloss/bifi2">Quellcode</a></p>
+<ul class="chips"><li>spielbar</li><li>C++20</li><li>SDL3</li><li>Windows · Linux</li></ul></div><div class="schau gross"><pre class="term"><span class="c"># Vergleich mit dem Original in DOSBox-X</span>
+<span class="k">Bilder verglichen</span>  931 044
+<span class="s">  ✓ Spielbild gleich</span>
+<span class="s">  ✓ Palette gleich</span>
+<span class="s">  ✓ Speicher gleich</span></pre></div></div></div></section>
+<section><div class="wrap"><h2>
+Genau wie damals</h2><div class="panes"><div class="pane"><h3>Alles drin</h3><p>Intro, Hauptmenü, Musikbox, alle Räume, Labyrinth, Speichern, Laden und Abspann.</p></div>
+<div class="pane"><h3>Bild für Bild geprüft</h3><p>Ein komplettes Durchspiel mit 931.044 Bildern wurde mit dem Original in DOSBox-X verglichen. Spielbild, Palette und Speicher stimmen überein.</p></div>
+<div class="pane"><h3>Ton</h3><p>Musik und Effekte laufen über eine nachgebildete Sound-Blaster-Karte.</p></div></div></div></section>
+<section><div class="wrap"><h2>
+So startest du</h2><ol class="steps"><li><b>Programm laden</b>AppImage für Linux oder ZIP für Windows.</li>
+<li><b>Ordner wählen</b>Beim ersten Start den Ordner mit BIFI.PAK angeben.</li>
+<li><b>Spielen</b>Einstellungen öffnest du mit F12.</li>
+</ol></div></section>
+<section><div class="wrap"><h2>
+Voraussetzungen</h2><dl class="fakten"><div><dt>Spieldaten</dt><dd>Nicht enthalten. Du brauchst eine legale Kopie des Spiels.</dd></div>
+<div><dt>System</dt><dd>Linux oder Windows auf x86_64. Die Fassung für Windows auf ARM ist noch nicht erprobt.</dd></div></dl></div></section>
+
+
+<section data-marke="Passt dazu"><div class="wrap"><h2>Passt dazu</h2><div class="passt"><a class="spiele" href="../hoehlenwelt-saga/"><b>Höhlenwelt-Saga</b><span>Adventure von 1994, nativ</span></a><a class="spiele" href="../rent-a-hero/"><b>Rent-A-Hero</b><span>Adventure von 1999, nativ</span></a><a class="spiele" href="../micro-maniacs/"><b>Micro Maniacs</b><span>PlayStation-Rennspiel am PC</span></a></div></div></section>
+<nav class="wrap blaettern" aria-label="Weitere Programme"><a href="../micro-maniacs/"><span>Vorheriges Programm</span>Micro Maniacs</a><a href="../rent-a-hero/"><span>Nächstes Programm</span>Rent-A-Hero</a></nav>
+</main>
+<footer><div class="wrap">
+  <p>© 2026 Taktloss, <a href="https://github.com/Taktloss">github.com/Taktloss</a>. Bewegt von <a href="https://animejs.com">anime.js</a> (<a href="../anime-LIZENZ.md">MIT-Lizenz</a>). Keine Cookies. Nur die Projektliste holt Daten von GitHub.</p>
+  <p>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Spielenamen gehören ihren Rechteinhabern; Spieldaten sind nirgends enthalten.</p>
+</div></footer>
+<div id="pult" role="group" aria-label="Steuerpult" hidden>
+  <button type="button" id="halt" aria-pressed="false" title="Hält alle Animationen an"><i aria-hidden="true"></i><span>Not-Halt</span></button>
+  <div class="zeit"><div id="marken" aria-hidden="true"></div><input type="range" id="zeit" min="0" max="1000" value="0" aria-label="Stelle auf der Seite"></div>
+  <label>Tempo <input type="range" id="tempo" min="0.2" max="3" step="0.1" value="1"><output id="tempo-wert">1×</output></label>
+</div>
+<dialog id="gross" aria-label="Bild in groß"><button type="button" data-tat="zu">Schließen</button><img alt=""><div><button type="button" data-tat="-1">Zurück</button><p></p><button type="button" data-tat="1">Weiter</button></div></dialog>
+</body>
+</html>

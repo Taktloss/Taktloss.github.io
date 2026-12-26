@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGS Translation Editor: Adventures übersetzen</title>
+<meta name="description" content="Der Editor, mit dem du Spiele aus Adventure Game Studio übersetzt: Texte holen, übersetzen, prüfen, fertiges Paket bauen.">
+<meta name="theme-color" content="#f8c100">
+<link rel="icon" href="../kiste.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../stil.css">
+<script type="module" src="../anlage.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header>
+  <a class="marke" href=".././">Taktloss</a>
+  <nav aria-label="Hauptmenü"><a href=".././#programme">Programme</a><a href=".././#sortieren">Sortieren</a><a href=".././#lager">Lager</a><a href=".././#installieren">Installieren</a><a href="../projekte/">GitHub-Projekte</a></nav>
+</header>
+<main id="inhalt">
+<section class="kopf deutsch" data-marke="AGS Translation Editor"><div class="wrap"><h1 class="wort">AGS Translation Editor</h1>
+<div class="zwei"><div><p class="lead">Damit übersetzt du Spiele, die mit Adventure Game Studio gebaut sind. Der Editor holt die Texte aus dem Spiel, prüft sie gegen das Spiel und baut am Ende ein Paket für die Spieler.</p><ul class="punkte"><li>Prüft Platzhalter, Glossar und Textbreiten</li><li>Vorschläge von DeepL, Claude, Google oder lokalen Modellen</li><li>Schrift-Editor für fehlende Umlaute</li></ul><p class="wege"><a class="knopf" href="https://github.com/Taktloss/AGS_TranslationEditor/releases/latest">Herunterladen</a><a class="knopf" href="https://github.com/Taktloss/AGS_TranslationEditor/blob/HEAD/docs/Anleitung.md">Anleitung</a><a class="knopf" href="https://github.com/Taktloss/AGS_TranslationEditor">Quellcode</a></p>
+<ul class="chips"><li>fertig</li><li>C#</li><li>Avalonia</li><li>Windows · Linux · macOS</li></ul></div><div class="schau gross"><button type="button" data-cap="Schrift-Editor mit einem Umlaut"><img src="../img/ags-umlaut.webp" alt="Schrift-Editor mit einem Umlaut" loading="lazy"></button></div></div></div></section>
+<section><div class="wrap"><h2>
+Was der Editor kann</h2><div class="panes"><div class="pane"><h3>Texte holen</h3><p>Er liest die Texte direkt aus dem Spiel und zeigt, wer sie sagt und in welchem Raum.</p></div>
+<div class="pane"><h3>Prüfen</h3><p>Platzhalter, Sprachkürzel, Glossar, Rechtschreibung und Texte, die nicht auf ihren Knopf passen.</p></div>
+<div class="pane"><h3>Vorschläge</h3><p>Von DeepL, Claude, Google oder einem Modell auf deinem eigenen Rechner. Du übernimmst jeden einzeln.</p></div>
+<div class="pane"><h3>Schriften</h3><p>Fehlen im Spiel Umlaute, zeichnest du sie im Schrift-Editor selbst.</p></div>
+<div class="pane"><h3>Im laufenden Spiel</h3><p>Im Live-Modus siehst du jeden Text des laufenden Spiels und verbesserst ihn sofort.</p></div>
+<div class="pane"><h3>Weitergeben</h3><p>Einbauen mit Sicherung, oder als Paket mit Installationsskript für andere.</p></div></div></div></section>
+<section><div class="wrap"><h2>
+Bilder</h2><div class="gallery"><button data-cap="Schrift-Editor in der Übersicht"><img src="../img/ags-schrift.webp" alt="Schrift-Editor in der Übersicht" loading="lazy"></button><button data-cap="Ein Umlaut entsteht"><img src="../img/ags-umlaut.webp" alt="Ein Umlaut entsteht" loading="lazy"></button></div></div></section>
+<section><div class="wrap"><h2>
+Voraussetzungen</h2><dl class="fakten"><div><dt>System</dt><dd>Windows, Linux und macOS, jeweils x64 und ARM64. .NET musst du nicht installieren.</dd></div>
+<div><dt>Linux</dt><dd>Gibt es auch als AppImage in einer einzigen Datei.</dd></div></dl></div></section>
+
+
+<section data-marke="Passt dazu"><div class="wrap"><h2>Passt dazu</h2><div class="passt"><a class="deutsch" href="../blackwell-deutsch/"><b>Blackwell &amp; Co.</b><span>Wadjet-Eye-Adventures auf Deutsch</span></a><a class="spiele" href="../hoehlenwelt-saga/"><b>Höhlenwelt-Saga</b><span>Adventure von 1994, nativ</span></a><a class="werkzeuge" href="../8bitdo-linux/"><b>8BitDo Linux</b><span>Controller einrichten</span></a></div></div></section>
+<nav class="wrap blaettern" aria-label="Weitere Programme"><a href="../blackwell-deutsch/"><span>Vorheriges Programm</span>Blackwell &amp; Co.</a><a href="../8bitdo-linux/"><span>Nächstes Programm</span>8BitDo Linux</a></nav>
+</main>
+<footer><div class="wrap">
+  <p>© 2026 Taktloss, <a href="https://github.com/Taktloss">github.com/Taktloss</a>. Bewegt von <a href="https://animejs.com">anime.js</a> (<a href="../anime-LIZENZ.md">MIT-Lizenz</a>). Keine Cookies. Nur die Projektliste holt Daten von GitHub.</p>
+  <p>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Spielenamen gehören ihren Rechteinhabern; Spieldaten sind nirgends enthalten.</p>
+</div></footer>
+<div id="pult" role="group" aria-label="Steuerpult" hidden>
+  <button type="button" id="halt" aria-pressed="false" title="Hält alle Animationen an"><i aria-hidden="true"></i><span>Not-Halt</span></button>
+  <div class="zeit"><div id="marken" aria-hidden="true"></div><input type="range" id="zeit" min="0" max="1000" value="0" aria-label="Stelle auf der Seite"></div>
+  <label>Tempo <input type="range" id="tempo" min="0.2" max="3" step="0.1" value="1"><output id="tempo-wert">1×</output></label>
+</div>
+<dialog id="gross" aria-label="Bild in groß"><button type="button" data-tat="zu">Schließen</button><img alt=""><div><button type="button" data-tat="-1">Zurück</button><p></p><button type="button" data-tat="1">Weiter</button></div></dialog>
+</body>
+</html>

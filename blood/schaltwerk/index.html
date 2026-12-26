@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SchaltWerk: Schaltplan und Inbetriebnahme</title>
+<meta name="description" content="Schaltpläne zeichnen und prüfen – mit direktem Draht zur SPS: Variablentabelle nach TIA, Signale online sehen, Leitungen abhaken.">
+<meta name="theme-color" content="#0a0808">
+<link rel="icon" href="../img/tropfen.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../stil.css">
+<script type="module" src="../blood.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header>
+  <a class="marke" href=".././">Taktloss</a>
+  <nav aria-label="Hauptmenü"><a href=".././#programme">Programme</a><a href=".././#demo">Ausprobieren</a><a href=".././#zusammenspiel">Zusammenspiel</a><a href=".././#installieren">Installieren</a><a href="../projekte/">GitHub-Projekte</a></nav>
+</header>
+<main id="inhalt">
+<div class="becken klein" data-wort="SchaltWerk"><canvas aria-hidden="true"></canvas><h1>SchaltWerk</h1></div>
+<section class="kopf"><div class="wrap">
+<div>
+<p class="lead">Schaltpläne zeichnen und prüfen, mit Draht zur SPS: Hardware und Variablentabelle gehen nach TIA, bei der Inbetriebnahme siehst du die Signale im Plan und hakst ab, was geprüft ist.</p>
+<ul class="punkte"><li>IEC-Symbole, Autorouting, Querverweise</li><li>Abgleich mit TIA, Online-Ansicht per S7 oder OPC UA</li><li>Prüfprotokoll als PDF/XLSX</li></ul>
+<p class="wege"><a class="knopf" href="../#installieren">Installieren</a>
+</p>
+<ul class="chips"><li class="stand">neu</li><li>.NET 10</li><li>Avalonia</li><li>TIA Openness</li><li>PDF · DXF</li></ul>
+</div>
+<div class="schau gross"><button type="button" data-cap="SchaltWerk mit Stromlaufplan und Prüfansicht"><img src="../img/schaltwerk.webp" alt="SchaltWerk mit Stromlaufplan und Prüfansicht" loading="lazy"></button><p class="note">Rühr ruhig im Bild herum. Ein Klick zeigt es groß.</p></div>
+</div></section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Was SchaltWerk kann</h2>
+    <p class="sub">Ein Elektro-CAD für Stromlaufpläne, das die SPS kennt: Der Plan geht als Hardware und Variablentabelle nach TIA, und bei der Inbetriebnahme siehst du die Signale direkt im Plan und hakst ab, was geprüft ist.</p>
+    <div class="panes">
+      <div class="pane">
+        <h3>Zeichnen</h3>
+        <p>Seiten mit Schriftfeld und Spaltenraster, Symbole nach IEC 60617.</p>
+        <ul>
+          <li>Leitungen mit automatischer Wegsuche, beim Verschieben neu geführt</li>
+          <li>Kennzeichnung <code>= + -</code>, Potentiale, Unterbrechungsstellen</li>
+          <li>Kontaktspiegel und Querverweise: Klick springt zum Ziel, <code>Alt+←</code> zurück</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Makros und Symbole</h3>
+        <p>Wiederkehrende Schaltungen einmal anlegen, dann einsetzen.</p>
+        <ul>
+          <li>Makros mit Platzhaltern und Varianten, eigener Symbol-Editor</li>
+          <li>Import aus DXF</li>
+          <li>Experimentell: Artikeldaten aus EDZ, Grafik aus EPLAN-Makros als Symbol</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Abgleich mit TIA</h3>
+        <p>Über eine kleine TIA-Bridge (Openness) liest und schreibt SchaltWerk direkt im TIA-Projekt.</p>
+        <ul>
+          <li>Hardware als AML, Variablentabelle als SimaticML-XML oder XLSX</li>
+          <li>Abgleich-Dialog zeigt Unterschiede und Konflikte vor dem Schreiben</li>
+          <li>Geprüft mit TIA V20 und V21</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Online im Plan</h3>
+        <p>Verbindung zur SPS per S7comm oder OPC UA – oder zum eingebauten Simulator.</p>
+        <ul>
+          <li>1-Signale grün im Plan, gestörte Verbindung deutlich sichtbar</li>
+          <li>Kanäle vorgeben (Override) über einen Test-Baustein, nur im Schreibmodus</li>
+          <li>Zeigt an, ob du mit einer Simulation oder einer echten CPU verbunden bist</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Prüfen und abhaken</h3>
+        <p>Festhalten, was an der Anlage geprüft ist: offen, geprüft oder Fehler.</p>
+        <ul>
+          <li>Leitungen und SPS-Kanäle abhaken, Fortschritt im Navigator</li>
+          <li>Geführter Prüfablauf (<code>F8</code>), auf Wunsch automatisch beim Signalwechsel 0→1→0</li>
+          <li>Prüfprotokoll als PDF oder XLSX</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Ausgabe und fremde Pläne</h3>
+        <p>Vom fertigen Plan zur Dokumentation – und Prüfen auch mit Plänen aus anderen Programmen.</p>
+        <ul>
+          <li>PDF mit klickbaren Querverweisen und Lesezeichen, DXF-Export</li>
+          <li>Stückliste, Klemmenplan, Leitungsliste, SPS-Übersicht</li>
+          <li>Fremden Plan als PDF (z. B. EPLAN) einlesen: SPS-Adressen werden zu prüfbaren Kanälen</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>So arbeitest du damit</h2>
+    <p class="sub">Vom Plan zur geprüften Anlage in drei Schritten.</p>
+    <ol class="steps">
+      <li><b>Plan zeichnen</b>Seiten anlegen, Symbole und Makros setzen, Leitungen ziehen. <code>F7</code> prüft den Plan auf offene Anschlüsse und doppelte Kennzeichen.</li>
+      <li><b>Nach TIA bringen</b>Über das Menü TIA Hardware und Variablentabelle schreiben oder vorhandene Daten lesen und im Abgleich-Dialog zusammenführen.</li>
+      <li><b>Online prüfen</b>Mit der SPS verbinden, Signale im Plan beobachten, Kanäle abhaken und am Ende das Prüfprotokoll ausgeben.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Voraussetzungen</h2>
+    <dl class="fakten">
+      <div><dt>Programm</dt><dd>Fertiges Paket für Windows (x64), installieren über den SPS-Agent. Updates prüft SchaltWerk selbst.</dd></div>
+      <div><dt>TIA-Abgleich</dt><dd>Windows mit TIA Portal V20 oder V21 und Openness; die TIA-Bridge braucht einmalig eine Openness-Freigabe.</dd></div>
+      <div><dt>Online</dt><dd>S7comm mit PUT/GET in der CPU oder OPC UA. Bisher mit PLCSIM geprüft, noch nicht an einer echten CPU – vor dem Einsatz an der Anlage selbst testen.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section><div class="wrap"><h2>Passt dazu</h2>
+<div class="passt"><a href="../twinreaction/"><img class="logo" src="../img/twinreaction.svg" alt="" width="32" height="32"><b>TwinReAction</b><span>Anlage in 2D und 3D simulieren</span></a>
+<a href="../spsgit/"><img class="logo" src="../img/spsgit.svg" alt="" width="32" height="32"><b>SPS-Git</b><span>Versionen, Diff, Abgleich</span></a>
+<a href="../sps-agent/"><img class="logo" src="../img/sps-agent.svg" alt="" width="32" height="32"><b>SPS-Agent</b><span>KI-Assistent für TIA und Simulation</span></a>
+<a href="../sps-leitfaden/"><img class="logo" src="../img/sps-leitfaden.svg" alt="" width="32" height="32"><b>SPS-Leitfaden</b><span>Vorgehen, Vorlagen, Normen</span></a>
+</div></div></section>
+<nav class="wrap blaettern" aria-label="Weitere Programme"><a href="../lagerverwaltung/"><span>Vorheriges Programm</span>Lagerverwaltung</a><a href="../rbg-steuerung/"><span>Nächstes Programm</span>RBG-Steuerung</a></nav>
+
+</main>
+<footer class="wrap">
+  <p>© 2026 Taktloss, <a href="https://github.com/Taktloss">github.com/Taktloss</a>. Gebaut mit <a href="https://blood-lang.org">Blood</a>. Keine Cookies. Nur die Projektliste holt Daten von GitHub.</p>
+  <p>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Spielenamen gehören ihren Rechteinhabern; Spieldaten sind nirgends enthalten.</p>
+</footer>
+<dialog id="gross" aria-label="Bild in groß"><button type="button" data-tat="zu" aria-label="Schließen">Schließen</button><img alt=""><div><button type="button" data-tat="-1">Zurück</button><p></p><button type="button" data-tat="1">Weiter</button></div></dialog>
+</body>
+</html>

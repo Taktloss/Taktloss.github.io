@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPS-Leitfaden: Vorgehen, Vorlagen, Normen</title>
+<meta name="description" content="Vorgehen, Vorlagen und Testwerkzeuge für SPS-Projekte mit S7-1500/1500F und WinCC Unified – von der Projektstruktur bis zur Übergabe.">
+<meta name="theme-color" content="#0a0808">
+<link rel="icon" href="../img/tropfen.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../stil.css">
+<script type="module" src="../blood.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header>
+  <a class="marke" href=".././">Taktloss</a>
+  <nav aria-label="Hauptmenü"><a href=".././#programme">Programme</a><a href=".././#demo">Ausprobieren</a><a href=".././#zusammenspiel">Zusammenspiel</a><a href=".././#installieren">Installieren</a><a href="../projekte/">GitHub-Projekte</a></nav>
+</header>
+<main id="inhalt">
+<div class="becken klein" data-wort="SPS-Leitfaden"><canvas aria-hidden="true"></canvas><h1>SPS-Leitfaden</h1></div>
+<section class="kopf"><div class="wrap">
+<div>
+<p class="lead">Vorgehen, Vorlagen und Werkzeuge für SPS-Projekte mit S7-1500/1500F und WinCC Unified – von der Projektstruktur über den FUP-Generator bis zu Validierungsplan und Übergabe. Auch als Skill für Claude.</p>
+<ul class="punkte"><li>Bausteinvorlagen und FUP-Generator</li><li>Unterlagen: Störung/Wiederanlauf, Validierungsplan, Energietrennung</li><li>Auch als Skill für Claude im Chat</li></ul>
+<p class="wege"><a class="knopf" href="../#installieren">Installieren</a>
+</p>
+<ul class="chips"><li class="stand">nutzbar</li><li>Markdown</li><li>Python</li><li>Claude</li></ul>
+</div>
+<div class="schau gross"><pre class="term"><span class="k">/neue-anlage</span> Testanlage
+<span class="c">  Ordner, Repos, Vorlagen angelegt</span>
+<span class="k">/sim-test</span> V-01 V-05
+<span class="s">  ✓ Wiederanlauf nur nach Quittieren</span>
+<span class="k">/normcheck</span> Energietrennung</pre></div>
+</div></section>
+<section class="alt">
+  <div class="wrap">
+    <h2>Was im SPS-Leitfaden steckt</h2>
+    <p class="sub">Gesammeltes Wissen aus echten Förderanlagen-Projekten mit TIA Portal V21, S7-1500/1500F und WinCC Unified: wie Programme aufgebaut werden, welche Fallen TIA hat und welche Unterlagen eine Anlage braucht. Alles in Markdown und Python, lesbar für Menschen und KI-Agenten.</p>
+    <div class="panes">
+      <div class="pane">
+        <h3>Vorgehen in Modulen</h3>
+        <p>Der Plan führt von der Projektstruktur bis zur Übergabe.</p>
+        <ul>
+          <li>Projektaufbau, Bausteinbibliothek, Datenverfolgung, HMI</li>
+          <li>Simulation und Test, Inbetriebnahme in Phasen, Sicherung</li>
+          <li>Störung, Störungsbeseitigung und Wiederanlauf: Quittierung, Spannungswiederkehr, Energietrennung, Betriebsarten, F-CPU</li>
+          <li>Maschinenverordnung (EU) 2023/1230 und Security nach IEC 62443</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Anlagen-Vorlagen</h3>
+        <p>Ein Generator erzeugt nur die Bausteine, die du beim Anlegen ankreuzt – als FUP.</p>
+        <ul>
+          <li>Anlagenrahmen, Antriebe (auch SEW und Bus-Antriebe), Rollenbahn mit Einzel- und Mehrfachplatz</li>
+          <li>Eckumsetzer, Scanner, Drehtisch, Verschiebewagen, Senkrechtförderer, Palettenstapler</li>
+          <li>Regalbediengerät mit Auftragsablauf und Betriebsarten</li>
+          <li>HMI für WinCC Unified und Statistik je Platz</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>FUP-Generator</h3>
+        <p>FUP-Bausteine als SimaticML aus Python. Der Generator ist die Quelle, nicht der Baustein in TIA.</p>
+        <ul>
+          <li>Netzwerke mit Kontakten, Spulen, Timern und MOVE in wenigen Zeilen</li>
+          <li>Beispiel-Förderer: Zuführband, Sammelband, Eckumsetzer, Abnahmebahn</li>
+          <li>Liste der Fallen, an denen echte Importe gescheitert sind</li>
+        </ul>
+        <pre class="term"><span class="k">Net</span>(<span class="s">'Antrieb'</span>, <span class="s">'Band vorwärts'</span>)
+  .coil(<span class="s">'#outFWD'</span>, <span class="k">AND</span>(<span class="s">'#Auto'</span>, <span class="k">NOT</span>(<span class="s">'#Fehler'</span>)))</pre>
+      </div>
+      <div class="pane">
+        <h3>Unterlagen-Vorlagen</h3>
+        <p>Gerüste für die Papiere, die zur Anlage gehören.</p>
+        <ul>
+          <li>Störung, Störungsbeseitigung und Wiederanlauf</li>
+          <li>Validierungsplan mit Prüfschritten</li>
+          <li>Arbeitsanweisung Energietrennung</li>
+          <li>Checkliste Maschinenverordnung, Inbetriebnahme-Ablauf</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Wissen und Stil</h3>
+        <p>Erprobte Details, die aus dem Gedächtnis leicht falsch werden.</p>
+        <ul>
+          <li>TIA-Wissen: V21, WinCC Unified, Openness, PLCSIM, Importfehler</li>
+          <li>Programmier- und HMI-Stil, eigene Auszüge der Siemens-Styleguides</li>
+          <li>Herstellerwissen zu Antrieben und Zählerbaugruppen</li>
+          <li>Kopplung an die Lagerverwaltung: Telegramm und OPC UA</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Regeln für KI-Agenten</h3>
+        <p>Feste Regeln, die jeder Agent im Projekt einbindet.</p>
+        <ul>
+          <li>TIA über MCP: ein Schreibbefehl zur Zeit, speichern nur auf Ansage</li>
+          <li>Sicherheitsfunktionen nie überbrücken, Not-Halt entriegeln startet nichts</li>
+          <li>Normen nur mit Nummer und eigener Kurzbeschreibung</li>
+          <li>Skills <code>/neue-anlage</code>, <code>/normcheck</code>, <code>/sim-test</code>, <code>/unterlagen</code> für Claude Code und den SPS-Agent</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Auch als Skill für Claude</h2>
+    <p class="sub">Der Leitfaden lässt sich als eigenständiger Claude-Skill „sps-leitfaden“ packen und in claude.ai oder der Claude-App hochladen. Dann kennt Claude die Regeln und Fallen auch im Chat, ohne SPS-Agent und ohne TIA-Zugriff.</p>
+    <div class="panes">
+      <div class="pane">
+        <h3>Was drin ist</h3>
+        <ul>
+          <li>Plan, Agentenregeln, Wissensdateien und Unterlagen-Vorlagen</li>
+          <li>FUP-Generator mit Beispiel-Förderern</li>
+          <li>Beim Bauen geprüft auf Kundennamen, persönliche Daten und Normtexte</li>
+        </ul>
+      </div>
+      <div class="pane">
+        <h3>Ohne TIA im Chat</h3>
+        <ul>
+          <li>Claude erzeugt SimaticML für FUP-Bausteine oder SCL als externe Quelle zum Herunterladen</li>
+          <li>und sagt dazu, wie du sie in TIA importierst</li>
+          <li>Hochladen: Einstellungen → Fähigkeiten → Skills → Skill hochladen</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>So arbeitest du damit</h2>
+    <p class="sub">Vom Arbeitsplatz bis zur Übergabe.</p>
+    <ol class="steps">
+      <li><b>Arbeitsplatz einrichten</b>Die Einrichtung beschreibt TIA Portal mit Openness, PLCSIM und die Werkzeuge. Ein Komplettpaket bringt alle Programme und den SPS-Agent in einem Zip auf einen anderen Rechner.</li>
+      <li><b>Anlage anlegen</b>Mit <code>/neue-anlage</code> entstehen Projektordner, git-Repos, Generator und die Unterlagen-Gerüste. Anlagentyp und Bausteine wählst du aus dem Katalog.</li>
+      <li><b>Testen und dokumentieren</b>Prüfschritte aus dem Validierungsplan in der Simulation fahren, <code>/normcheck</code> vor der Übergabe, Unterlagen mit <code>/unterlagen</code> ausgeben.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Voraussetzungen</h2>
+    <dl class="fakten">
+      <div><dt>Lesen</dt><dd>Nichts außer einem Markdown-Betrachter. Die Dateien sind Klartext.</dd></div>
+      <div><dt>Generator und Tests</dt><dd>Python 3 (der FUP-Generator braucht nur die Standardbibliothek). Für Tests TIA Portal V21, PLCSIM Advanced und TwinReAction.</dd></div>
+      <div><dt>Mit KI</dt><dd>Claude Code oder der SPS-Agent für die Skills – oder der Skill „sps-leitfaden“ in claude.ai bzw. der Claude-App.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section><div class="wrap"><h2>Passt dazu</h2>
+<div class="passt"><a href="../sps-agent/"><img class="logo" src="../img/sps-agent.svg" alt="" width="32" height="32"><b>SPS-Agent</b><span>KI-Assistent für TIA und Simulation</span></a>
+<a href="../rbg-steuerung/"><img class="logo" src="../img/rbg-steuerung.svg" alt="" width="32" height="32"><b>RBG-Steuerung</b><span>SPS-Programm für das RBG</span></a>
+<a href="../twinreaction/"><img class="logo" src="../img/twinreaction.svg" alt="" width="32" height="32"><b>TwinReAction</b><span>Anlage in 2D und 3D simulieren</span></a>
+<a href="../tia-mcp/"><img class="logo" src="../img/tia-mcp.svg" alt="" width="32" height="32"><b>TIA-Portal-MCP</b><span>KI liest und schreibt in TIA</span></a>
+</div></div></section>
+<nav class="wrap blaettern" aria-label="Weitere Programme"><a href="../rbg-steuerung/"><span>Vorheriges Programm</span>RBG-Steuerung</a><a href="../tia-mcp/"><span>Nächstes Programm</span>TIA-Portal-MCP</a></nav>
+
+</main>
+<footer class="wrap">
+  <p>© 2026 Taktloss, <a href="https://github.com/Taktloss">github.com/Taktloss</a>. Gebaut mit <a href="https://blood-lang.org">Blood</a>. Keine Cookies. Nur die Projektliste holt Daten von GitHub.</p>
+  <p>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Spielenamen gehören ihren Rechteinhabern; Spieldaten sind nirgends enthalten.</p>
+</footer>
+<dialog id="gross" aria-label="Bild in groß"><button type="button" data-tat="zu" aria-label="Schließen">Schließen</button><img alt=""><div><button type="button" data-tat="-1">Zurück</button><p></p><button type="button" data-tat="1">Weiter</button></div></dialog>
+</body>
+</html>

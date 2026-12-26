@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taktloss: Spiele, Übersetzungen und Werkzeuge</title>
+<meta name="description" content="Alte Spiele auf neuen Rechnern, Adventures auf Deutsch und Werkzeuge für Controller, SPS und Fördertechnik.">
+<meta name="theme-color" content="#0a0808">
+<link rel="icon" href="img/tropfen.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+<script type="module" src="blood.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header>
+  <a class="marke" href="./">Taktloss</a>
+  <nav aria-label="Hauptmenü"><a href="./#programme">Programme</a><a href="./#demo">Ausprobieren</a><a href="./#zusammenspiel">Zusammenspiel</a><a href="./#installieren">Installieren</a><a href="projekte/">GitHub-Projekte</a></nav>
+</header>
+<main id="inhalt">
+<div class="becken" data-wort="Taktloss"><canvas role="img" aria-label="Schwarzes Becken, in dem rote Farbe Wörter formt"></canvas><h1>Taktloss</h1>
+<button type="button" id="takt-an" class="knopf" aria-pressed="false">Gib mir einen Takt</button>
+<form id="giessen"><label for="eigenes">Dein Wort</label><input id="eigenes" maxlength="24" autocomplete="off"><button>Eingießen</button></form></div>
+<div id="pult" hidden><div class="wrap">
+<div class="leiste"><button type="button" data-beat="0">House</button><button type="button" data-beat="1">Trap</button><button type="button" data-beat="2">Electro</button><button type="button" data-beat="3">Träumen</button><button type="button" id="wuerfeln">Würfeln</button><label>Tempo <input type="range" id="tempo" min="70" max="170" value="122"></label></div>
+<div id="spuren"></div>
+<p class="note">Klick dir deinen eigenen Beat. Es gibt keine Tondateien: Blood rechnet jeden Ton selbst.</p>
+</div></div>
+<section class="kopf start"><div class="wrap">
+<p class="lead">Ich bringe alte Spiele auf neue Rechner, übersetze Adventures ins Deutsche und baue Werkzeuge für Controller, SPS und Fördertechnik.</p>
+<p class="wege"><a class="knopf" href="#programme">19 Programme ansehen</a><a href="#demo">Lager steuern</a></p>
+</div></section>
+
+<section id="programme"><div class="wrap">
+<h2>Programme</h2>
+<div class="filter" role="group" aria-label="Programme filtern">
+<button type="button" data-filter="alle" aria-pressed="true">Alle</button><button type="button" data-filter="spiele" aria-pressed="false">Spiele</button><button type="button" data-filter="deutsch" aria-pressed="false">Auf Deutsch</button><button type="button" data-filter="werkzeuge" aria-pressed="false">Werkzeuge</button><button type="button" data-filter="sps" aria-pressed="false">SPS</button>
+</div>
+<div class="gruppe" data-gruppe="spiele">
+<h3 class="gruppenname">Spiele</h3>
+<div class="karten">
+<a class="karte" href="hoehlenwelt-saga/" data-gruppe="spiele">
+<div class="schau" data-raster><img src="img/hw-raumschiff.webp" alt="Ein Raum in der Höhlenwelt-Saga" loading="lazy"></div>
+<h3>Höhlenwelt-Saga</h3>
+<p>Das deutsche Adventure von 1994 als echtes Programm für heutige Rechner, ohne DOSBox und vom Intro bis zum Ende spielbar.</p>
+<p class="stand">spielbar</p>
+</a>
+<a class="karte" href="adventure-books/" data-gruppe="spiele">
+<div class="schau" data-raster><img src="img/ab-menue.webp" alt="Hauptmenü mit Blick in die Taverne" loading="lazy"></div>
+<h3>Adventure Books</h3>
+<p>Ein Abenteuer-Spielbuch, das in 3D vor dir auf dem Tavernentisch liegt. Am Seitenende entscheidest du, und der W20 rollt.</p>
+<p class="stand">spielbar</p>
+</a>
+<a class="karte" href="micro-maniacs/" data-gruppe="spiele">
+<div class="schau" data-raster><img src="img/mm-banner.webp" alt="Schriftzug von Micro Maniacs Recompiled" loading="lazy"></div>
+<h3>Micro Maniacs</h3>
+<p>Das PlayStation-Rennspiel von 2000 als echtes PC-Programm, mit Onlinespiel, Breitbild und schärferem Bild.</p>
+<p class="stand">spielbar</p>
+</a>
+<a class="karte" href="bifi-2/" data-gruppe="spiele">
+<div class="schau"><pre class="term"><span class="c"># Vergleich mit dem Original in DOSBox-X</span>
+<span class="k">Bilder verglichen</span>  931 044
+<span class="s">  ✓ Spielbild gleich</span>
+<span class="s">  ✓ Palette gleich</span>
+<span class="s">  ✓ Speicher gleich</span></pre></div>
+<h3>Bi-Fi 2</h3>
+<p>„Action in Hollywood“, das Werbe-Adventure von 1994, neu geschrieben und von Anfang bis Ende spielbar.</p>
+<p class="stand">spielbar</p>
+</a>
+<a class="karte" href="rent-a-hero/" data-gruppe="spiele">
+<div class="schau"><pre class="term"><span class="c"># Stand der Portierung</span>
+<span class="s">  ✓ Szenen, Figuren, Wegsuche</span>
+<span class="s">  ✓ Ton, Videos, Inventar</span>
+<span class="s">  ✓ Schauplätze 1–6, 10, 12, 31, 35, 37, 40</span>
+<span class="r">  … Spielstände laden</span></pre></div>
+<h3>Rent-A-Hero</h3>
+<p>Das Adventure von neo Software für Linux und Windows. Das Intro und ein Teil der Schauplätze laufen schon.</p>
+<p class="stand">in Arbeit</p>
+</a>
+</div>
+</div>
+<div class="gruppe" data-gruppe="deutsch">
+<h3 class="gruppenname">Auf Deutsch</h3>
+<div class="karten">
+<a class="karte" href="blackwell-deutsch/" data-gruppe="deutsch">
+<div class="schau"><pre class="term"><span class="k">Blackwell</span> 1–5
+<span class="k">Unavowed</span>
+<span class="k">Technobabylon</span>
+<span class="k">Resonance</span>
+<span class="k">Hob’s Barrow</span>
+<span class="k">Shardlight</span>
+<span class="k">Gemini Rue</span></pre></div>
+<h3>Blackwell &amp; Co.</h3>
+<p>Deutsche Fan-Übersetzungen für Blackwell 1 bis 5, Unavowed, Technobabylon, Resonance, Hob’s Barrow, Shardlight und Gemini Rue.</p>
+<p class="stand">fertig</p>
+</a>
+<a class="karte" href="ags-translation-editor/" data-gruppe="deutsch">
+<div class="schau" data-raster><img src="img/ags-umlaut.webp" alt="Schrift-Editor mit einem Umlaut" loading="lazy"></div>
+<h3><img class="logo" src="img/ags-logo.webp" alt="" width="32" height="32">AGS Translation Editor</h3>
+<p>Der Editor, mit dem du Spiele aus Adventure Game Studio übersetzt: Texte holen, übersetzen, prüfen, fertiges Paket bauen.</p>
+<p class="stand">fertig</p>
+</a>
+</div>
+</div>
+<div class="gruppe" data-gruppe="werkzeuge">
+<h3 class="gruppenname">Werkzeuge</h3>
+<div class="karten">
+<a class="karte" href="8bitdo-linux/" data-gruppe="werkzeuge">
+<div class="schau"><pre class="term"><span class="c">$ 8bitdo-cli record 10</span>
+<span class="k">Makro</span> aufnehmen, 10 Sekunden
+<span class="c">$ 8bitdo-cli gamepad 10</span>
+<span class="k">Tastentest</span> was das Spiel sieht</pre></div>
+<h3>8BitDo Linux</h3>
+<p>8BitDo-Controller unter Linux einrichten, ganz ohne Windows: Tasten, Makros, Sticks, Trigger und Firmware.</p>
+<p class="stand">fertig</p>
+</a>
+<a class="karte" href="logo-studio/" data-gruppe="werkzeuge">
+<div class="schau"><pre class="term"><span class="c"># Version 0.4.2</span>
+<span class="k">setup.exe</span>  Installer
+<span class="k">msi</span>        für die Verteilung</pre></div>
+<h3>LOGO Studio</h3>
+<p>Fertiger Installer für Windows, der sich selbst aktuell hält.</p>
+<p class="stand">Vorabversion</p>
+</a>
+</div>
+</div>
+<div class="gruppe" data-gruppe="sps">
+<h3 class="gruppenname">SPS und Fördertechnik</h3>
+<div class="karten">
+<a class="karte" href="sps-agent/" data-gruppe="sps">
+<div class="schau"><pre class="term"><span class="k">TIA lesen</span>  FB 12 "Bahn" · Schnittstelle
+<span class="r">TIA schreiben</span>  Import FC 30
+<span class="c">  ⚠ Freigabe nötig – Erlauben / Ablehnen</span>
+<span class="k">/sim-test</span> V-01 V-05
+<span class="s">  ✓ Not-Halt hält alle Antriebe</span>
+<span class="s">  ✓ Wiederanlauf nur nach Quittieren</span></pre></div>
+<h3><img class="logo" src="img/sps-agent.svg" alt="" width="32" height="32">SPS-Agent</h3>
+<p>Ein KI-Assistent im Browser für Förderanlagen mit TIA Portal: liest Bausteine, schreibt mit deiner Freigabe, steuert die Simulation und installiert alle Werkzeuge.</p>
+<p class="stand">die Zentrale</p>
+</a>
+<a class="karte" href="twinreaction/" data-gruppe="sps">
+<div class="schau" data-raster><img src="img/twinreaction-2d.webp" alt="TwinReAction Hauptfenster mit 2D- und 3D-Ansicht, Schaltschrank und gestörtem Förderer" loading="lazy"></div>
+<h3><img class="logo" src="img/twinreaction.svg" alt="" width="32" height="32">TwinReAction</h3>
+<p>Förderanlagen virtuell in Betrieb nehmen: Layout zeichnen, SPS anbinden und Pakete laufen lassen, lange bevor die erste Rollenbahn steht.</p>
+<p class="stand">Digitaler Zwilling</p>
+</a>
+<a class="karte" href="spsgit/" data-gruppe="sps">
+<div class="schau" data-raster><img src="img/spsgit-aenderungen.webp" alt="SPS-Git zeigt eine Änderung in einem Baustein" loading="lazy"></div>
+<h3><img class="logo" src="img/spsgit.svg" alt="" width="32" height="32">SPS-Git</h3>
+<p>Git und GitHub für SPS-Programme aus TIA Portal: exportieren, Änderungen lesbar vergleichen, committen und einen alten Stand zurückholen.</p>
+<p class="stand">nutzbar</p>
+</a>
+<a class="karte" href="lagerverwaltung/" data-gruppe="sps">
+<div class="schau" data-raster><img src="img/lagerverwaltung.webp" alt="Lagerverwaltung mit Regalansicht" loading="lazy"></div>
+<h3><img class="logo" src="img/lagerverwaltung.svg" alt="" width="32" height="32">Lagerverwaltung</h3>
+<p>Lagerverwaltung für Gassen mit Regalbediengerät: Fächer, Bestand, Artikel und Aufträge – angebunden an die echte SPS oder an TwinReAction.</p>
+<p class="stand">neu</p>
+</a>
+<a class="karte" href="schaltwerk/" data-gruppe="sps">
+<div class="schau" data-raster><img src="img/schaltwerk.webp" alt="SchaltWerk mit Stromlaufplan und Prüfansicht" loading="lazy"></div>
+<h3><img class="logo" src="img/schaltwerk.svg" alt="" width="32" height="32">SchaltWerk</h3>
+<p>Schaltpläne zeichnen und prüfen – mit direktem Draht zur SPS: Variablentabelle nach TIA, Signale online sehen, Leitungen abhaken.</p>
+<p class="stand">neu</p>
+</a>
+<a class="karte" href="rbg-steuerung/" data-gruppe="sps">
+<div class="schau"><pre class="term"><span class="c">// FUP-Generator → TIA Portal</span>
+<span class="k">python</span> fup/rbg.py fb-ablauf
+<span class="s">  ✓ FB_Auftragsablauf · 0 Fehler</span>
+<span class="k">Programmstand</span> 8 · an das LVS gemeldet
+<span class="r">Störung</span> Ursache 7 – Fahrzeit überschritten</pre></div>
+<h3><img class="logo" src="img/rbg-steuerung.svg" alt="" width="32" height="32">RBG-Steuerung</h3>
+<p>Die SPS-Seite zur Lagerverwaltung: Steuerung eines Regalbediengeräts für S7-1500F, komplett in FUP – erzeugt aus einem Python-Generator.</p>
+<p class="stand">nutzbar</p>
+</a>
+<a class="karte" href="sps-leitfaden/" data-gruppe="sps">
+<div class="schau"><pre class="term"><span class="k">/neue-anlage</span> Testanlage
+<span class="c">  Ordner, Repos, Vorlagen angelegt</span>
+<span class="k">/sim-test</span> V-01 V-05
+<span class="s">  ✓ Wiederanlauf nur nach Quittieren</span>
+<span class="k">/normcheck</span> Energietrennung</pre></div>
+<h3><img class="logo" src="img/sps-leitfaden.svg" alt="" width="32" height="32">SPS-Leitfaden</h3>
+<p>Vorgehen, Vorlagen und Testwerkzeuge für SPS-Projekte mit S7-1500/1500F und WinCC Unified – von der Projektstruktur bis zur Übergabe.</p>
+<p class="stand">nutzbar</p>
+</a>
+<a class="karte" href="tia-mcp/" data-gruppe="sps">
+<div class="schau"><pre class="term"><span class="c">// KI-Assistent ↔ TIA Portal</span>
+<span class="k">GetBlockInfo</span>  PLC_1 / FB 12 "Bahn"
+<span class="k">GetTagTableInfo</span>  Eingänge
+<span class="k">ExportBlocks</span>  → SimaticML
+<span class="c">// schreiben nur mit Freigabe</span></pre></div>
+<h3><img class="logo" src="img/tia-mcp.svg" alt="" width="32" height="32">TIA-Portal-MCP</h3>
+<p>MCP-Server, über den KI-Assistenten wie der SPS-Agent ein TIA-Projekt lesen und auf Wunsch ändern – erweitert um WinCC-Unified-HMI.</p>
+<p class="stand">Erweiterung</p>
+</a>
+<a class="karte" href="spsanalyzer/" data-gruppe="sps">
+<div class="schau"><pre class="term"><span class="c">$ spsanalyzer analyse export/</span>
+<span class="k">FB 3</span> Foerderband · NW2
+  <span class="r">Warnung</span>  Mehrfachzuweisung von #Motor
+<span class="k">Schrittkette</span> Einlagern · 7 Schritte
+<span class="k">NOT-HALT</span>  3 Kandidaten</pre></div>
+<h3><img class="logo" src="img/spsanalyzer.svg" alt="" width="32" height="32">SPSAnalyzer</h3>
+<p>Liest ein exportiertes SPS-Programm ein und erklärt, wie die Anlage funktioniert: Aufrufbaum, Querverweise und Prüfregeln.</p>
+<p class="stand">in Arbeit</p>
+</a>
+<a class="karte" href="schnittstellen/" data-gruppe="sps">
+<div class="schau"><pre class="term"><span class="c"># Telegramm 20 Byte, 10 × INT Big-Endian</span>
+<span class="k">LVS → RBG</span>  1 · Gasse 2 · Auslagern · Nr 815
+<span class="k">RBG → LVS</span>  2 · Gasse 2 · Status <span class="s">2 fertig</span>
+<span class="c"># oder OPC UA: ns=2;s=RBG2 Auftrag</span></pre></div>
+<h3><img class="logo" src="img/schnittstellen.svg" alt="" width="32" height="32">Offene Schnittstellen</h3>
+<p>TwinReAction und Lagerverwaltung sprechen dieselbe, einfache Sprache wie eine echte Steuerung – damit lässt sich auch ein fremdes LVS oder die eigene SPS anbinden.</p>
+<p class="stand">Spezifikation</p>
+</a>
+</div>
+</div>
+
+</div></section>
+
+<section id="demo"><div class="wrap">
+<h2>Ausprobieren: Steuere das Lager</h2>
+<p class="sub">Du bist die Lagerverwaltung. Schick dem Regalbediengerät einen Auftrag und lies mit, was es antwortet: 20 Byte, genau wie über die echte Leitung.</p>
+<div class="demo">
+<div>
+<div class="filter" role="group" aria-label="Auftrag"><button type="button" data-art="1" aria-pressed="true">Einlagern</button><button type="button" data-art="2" aria-pressed="false">Auslagern</button><button type="button" data-art="3" aria-pressed="false">Umlagern</button></div>
+<p id="hinweis" aria-live="polite">Leeres Fach anklicken</p>
+<div class="regal" id="regal"><div class="kran" id="kran" aria-hidden="true"><i></i></div></div>
+<p class="wege"><button type="button" class="knopf" id="senden" disabled>Auftrag senden</button><button type="button" id="abbrechen" disabled>Abbrechen</button><button type="button" id="quittieren" hidden>Störung quittieren</button><button type="button" id="neu">Neu beginnen</button></p>
+</div>
+<div class="leitung">
+<dl><div><dt>Status</dt><dd id="d-status"></dd></div><div><dt>Fehler</dt><dd id="d-fehler"></dd></div><div><dt>Quittung</dt><dd id="d-quittung"></dd></div><div><dt>Position</dt><dd id="d-ort"></dd></div></dl>
+<p id="richtung">Noch kein Telegramm</p>
+<code id="bytes"></code>
+<ol id="verlauf" aria-label="Verlauf der Telegramme" tabindex="0"></ol>
+</div>
+</div>
+<p class="beweis"><b>Hier geht keine Kiste verloren.</b> Die Steuerung ist in Blood geschrieben. Beim Bauen dieser Seite hat der eingebaute Prüfer an einem Regal mit vier Fächern jeden möglichen Ablauf durchprobiert, auch Abbrüche mitten in der Fahrt: 23.184 Zustände, und in keinem fehlt eine Kiste.</p>
+<div class="unfall">
+<h3>Bau einen Fehler ein</h3>
+<p class="sub">Nimm der Steuerung eine Sicherung weg. Blood sucht dann hier im Browser den kürzesten Weg zum Unglück, und der Kran spielt ihn dir vor.</p>
+<div class="leiste"><button type="button" data-fehler="2">Ziel nicht prüfen</button><button type="button" data-fehler="3">Abbruch ohne Alarm</button><button type="button" data-fehler="1">Einlagerplatz zu früh freigeben</button><button type="button" data-fehler="0">Alles richtig lassen</button></div>
+<div class="buehne"><div class="regal mini" id="mini" aria-hidden="true"></div><div><p id="urteil" role="status">Noch nichts gesucht.</p><ol id="hergang"></ol></div></div>
+</div>
+<p class="note">Oben im großen Regal: Probier ein volles Fach als Ziel (Fehler 1), ein leeres als Quelle (Fehler 2) oder brich ab, während die Gabel beladen ist. Alles läuft in deinem Browser, Strömung und Kran zusammen sind 74 KB groß.</p>
+</div></section>
+
+<section class="alt" id="zusammenspiel">
+  <div class="wrap">
+    <h2>Zusammenspiel</h2>
+    <p class="sub">Programmieren in TIA, versionieren mit SPS-Git, testen am digitalen Zwilling, Schaltplan dazu – und der SPS-Agent hält alles zusammen.</p>
+    <div class="flow" role="img" aria-label="TIA Portal und SPS-Programm, verbunden mit PLCSIM, TwinReAction und Lagerverwaltung">
+      <div class="node"><b>TIA Portal</b><span>SPS-Programm</span></div>
+      <div class="arrow"><b>⇄</b><span class="wire"></span>PLCSIM</div>
+      <a class="node main node-link" href="twinreaction/"><b>TwinReAction</b><span>Anlage in 2D/3D</span></a>
+      <div class="arrow"><b>⇄</b><span class="wire"></span>OPC UA · TCP</div>
+      <a class="node node-link" href="lagerverwaltung/"><b>Lagerverwaltung</b><span>Aufträge, Bestand</span></a>
+    </div>
+    <div class="flow-under">
+      <a class="node main node-link" href="sps-agent/"><b>SPS-Agent</b><span>steuert TIA und Simulation, installiert alles</span></a>
+      <a class="node node-link" href="spsgit/"><b>SPS-Git</b><span>Versionen, Diff, Abgleich</span></a>
+      <a class="node node-link" href="schaltwerk/"><b>SchaltWerk</b><span>Schaltplan, Inbetriebnahme</span></a>
+      <a class="node node-link" href="spsanalyzer/"><b>SPSAnalyzer</b><span>Verstehen, prüfen</span></a>
+      <a class="node node-link" href="tia-mcp/"><b>TIA-Portal-MCP</b><span>KI liest und schreibt mit</span></a>
+      <a class="node node-link" href="sps-leitfaden/"><b>SPS-Leitfaden</b><span>Vorgehen, Tests, Normen</span></a>
+    </div>
+  </div>
+</section>
+<section id="installieren">
+  <div class="wrap">
+    <h2>SPS-Programme installieren</h2>
+    <p class="sub">Die SPS-Programme gibt es als fertige Pakete – eigenständig, ohne installiertes .NET, ohne Adminrechte.</p>
+    <ol class="steps">
+      <li><b>SPS-Agent einrichten</b>Python installieren, SPS-Agent starten – er öffnet sich im Browser.</li>
+      <li><b>Programme installieren</b>☰ Werkzeuge → Programm wählen → <i>Installieren</i>. Es landet im Benutzerordner mit Eintrag im Startmenü.</li>
+      <li><b>Updates kommen von selbst</b>Jedes Programm schaut höchstens einmal am Tag nach einer neuen Version und zeigt dann einen Knopf „⬆ Update“. Einstellungen und Daten bleiben.</li>
+    </ol>
+    <p class="note">Die SPS-Programme gibt es zurzeit nur für Kolleginnen und Kollegen mit Zugang; eine öffentliche Ausgabe ist geplant. Spiele, Übersetzungen und die übrigen Werkzeuge lädst du auf ihrer Seite direkt herunter.</p>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">
+  <p>© 2026 Taktloss, <a href="https://github.com/Taktloss">github.com/Taktloss</a>. Gebaut mit <a href="https://blood-lang.org">Blood</a>. Keine Cookies. Nur die Projektliste holt Daten von GitHub.</p>
+  <p>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Spielenamen gehören ihren Rechteinhabern; Spieldaten sind nirgends enthalten.</p>
+</footer>
+<dialog id="gross" aria-label="Bild in groß"><button type="button" data-tat="zu" aria-label="Schließen">Schließen</button><img alt=""><div><button type="button" data-tat="-1">Zurück</button><p></p><button type="button" data-tat="1">Weiter</button></div></dialog>
+</body>
+</html>

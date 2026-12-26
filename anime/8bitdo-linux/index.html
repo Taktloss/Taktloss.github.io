@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8BitDo Linux: Controller einrichten</title>
+<meta name="description" content="8BitDo-Controller unter Linux einrichten, ganz ohne Windows: Tasten, Makros, Sticks, Trigger und Firmware.">
+<meta name="theme-color" content="#f8c100">
+<link rel="icon" href="../kiste.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../stil.css">
+<script type="module" src="../anlage.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header>
+  <a class="marke" href=".././">Taktloss</a>
+  <nav aria-label="Hauptmenü"><a href=".././#programme">Programme</a><a href=".././#sortieren">Sortieren</a><a href=".././#lager">Lager</a><a href=".././#installieren">Installieren</a><a href="../projekte/">GitHub-Projekte</a></nav>
+</header>
+<main id="inhalt">
+<section class="kopf werkzeuge" data-marke="8BitDo Linux"><div class="wrap"><h1 class="wort">8BitDo Linux</h1>
+<div class="zwei"><div><p class="lead">Der Linux-Ersatz für die Ultimate Software von 8BitDo. Für den Pro 3 über Receiver oder Kabel und den Ultimate Bluetooth über Kabel.</p><ul class="punkte"><li>Tasten am Bild des Controllers belegen</li><li>Makros direkt am Controller aufnehmen</li><li>Vor jedem Schreiben ein Backup</li></ul><p class="wege"><a class="knopf" href="https://github.com/Taktloss/8bitdo-linux">Quellcode und Anleitung</a></p>
+<ul class="chips"><li>fertig</li><li>C#</li><li>Avalonia</li><li>Linux</li></ul></div><div class="schau gross"><pre class="term"><span class="c">$ 8bitdo-cli record 10</span>
+<span class="k">Makro</span> aufnehmen, 10 Sekunden
+<span class="c">$ 8bitdo-cli gamepad 10</span>
+<span class="k">Tastentest</span> was das Spiel sieht</pre></div></div></div></section>
+<section><div class="wrap"><h2>
+Was du einstellen kannst</h2><div class="panes"><div class="pane"><h3>Tastenbelegung</h3><p>Taste im Bild anklicken, neue Ausgabe wählen, fertig. Auch die Rücktasten.</p></div>
+<div class="pane"><h3>Makros</h3><p>Aufnehmen klicken, die Folge am Controller spielen, stoppen. Danach legst du sie auf eine Rücktaste.</p></div>
+<div class="pane"><h3>Sticks und Trigger</h3><p>Kurven und Totzonen mit Live-Anzeige der aktuellen Stellung.</p></div>
+<div class="pane"><h3>Tastentest</h3><p>Zeigt, welche Taste du wirklich drückst und was davon beim Spiel ankommt.</p></div>
+<div class="pane"><h3>Profile</h3><p>Drei Profile, die du als Datei sicherst und auch nur teilweise wieder einspielst.</p></div>
+<div class="pane"><h3>Firmware</h3><p>Sucht nach neuer Firmware und spielt sie auf.</p></div></div></div></section>
+<section><div class="wrap"><h2>
+So installierst du</h2><ol class="steps"><li><b>.NET 8 installieren</b>Du brauchst das SDK, weil das Programm auf deinem Rechner gebaut wird.</li>
+<li><b>Skript starten</b>install.sh ausführen. Danach steht „8BitDo Linux“ im Startmenü.</li>
+<li><b>Controller anstecken</b>Er wird von selbst erkannt.</li>
+</ol></div></section>
+<section><div class="wrap"><h2>
+Unterstützte Controller</h2><dl class="fakten"><div><dt>Pro 3</dt><dd>Über Receiver oder Kabel</dd></div>
+<div><dt>Ultimate Bluetooth</dt><dd>Über USB-Kabel</dd></div>
+<div><dt>SF30 Pro</dt><dd>Nur der Tastentest, im Xbox-Modus am Kabel</dd></div></dl></div></section>
+
+
+<section data-marke="Passt dazu"><div class="wrap"><h2>Passt dazu</h2><div class="passt"><a class="spiele" href="../micro-maniacs/"><b>Micro Maniacs</b><span>PlayStation-Rennspiel am PC</span></a><a class="deutsch" href="../ags-translation-editor/"><b>AGS Translation Editor</b><span>Adventures übersetzen</span></a><a class="werkzeuge" href="../logo-studio/"><b>LOGO Studio</b><span>Windows-Programm</span></a></div></div></section>
+<nav class="wrap blaettern" aria-label="Weitere Programme"><a href="../ags-translation-editor/"><span>Vorheriges Programm</span>AGS Translation Editor</a><a href="../logo-studio/"><span>Nächstes Programm</span>LOGO Studio</a></nav>
+</main>
+<footer><div class="wrap">
+  <p>© 2026 Taktloss, <a href="https://github.com/Taktloss">github.com/Taktloss</a>. Bewegt von <a href="https://animejs.com">anime.js</a> (<a href="../anime-LIZENZ.md">MIT-Lizenz</a>). Keine Cookies. Nur die Projektliste holt Daten von GitHub.</p>
+  <p>Siemens, SIMATIC, TIA Portal, PLCSIM und WinCC sind Marken der Siemens AG. Diese Werkzeuge stehen in keiner Verbindung zur Siemens AG. Spielenamen gehören ihren Rechteinhabern; Spieldaten sind nirgends enthalten.</p>
+</div></footer>
+<div id="pult" role="group" aria-label="Steuerpult" hidden>
+  <button type="button" id="halt" aria-pressed="false" title="Hält alle Animationen an"><i aria-hidden="true"></i><span>Not-Halt</span></button>
+  <div class="zeit"><div id="marken" aria-hidden="true"></div><input type="range" id="zeit" min="0" max="1000" value="0" aria-label="Stelle auf der Seite"></div>
+  <label>Tempo <input type="range" id="tempo" min="0.2" max="3" step="0.1" value="1"><output id="tempo-wert">1×</output></label>
+</div>
+<dialog id="gross" aria-label="Bild in groß"><button type="button" data-tat="zu">Schließen</button><img alt=""><div><button type="button" data-tat="-1">Zurück</button><p></p><button type="button" data-tat="1">Weiter</button></div></dialog>
+</body>
+</html>
